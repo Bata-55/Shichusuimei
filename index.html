@@ -421,4 +421,342 @@
             },
             '庚': {
                 name: '鋭い鋼・鉱石', reading: 'かのえ', emoji: '⚔️', bg: '#EAEFF5', subColor: '#6B7E96',
-                catchcopy: 'まっすぐ未来を切り開く、潔
+                catchcopy: 'まっすぐ未来を切り開く、潔いアクション派',
+                desc: 'まだ磨かれる前の「鉱石」や、シャープに輝く「鋼・刀」のタイプ。決断力とスピード感があり、白黒はっきりしたサバサバした性格が魅力です。困難があるほど燃えて、経験を重ねるごとにカッコよく磨かれていきます。',
+                strength: '抜群の行動力と正義感！迷っている時にズバッと道を示せる頼もしさがあります。',
+                caution: 'ストレートすぎる言葉で相手を驚かせちゃうことも。最後に「ありがとう」「大丈夫？」を添えるとさらに愛されます。',
+                love: 'サバサバした飾らない関係が心地いいタイプ。尊敬できる相手と刺激し合える恋が◎。',
+                work: 'IT、スポーツ、法務、プロジェクト推進など、スピードと決断力が求められる現場で輝きます。',
+                fortune: '思い切ってチャレンジするほど、あなたの魅力がピカピカに磨かれます。変化を楽しんで！'
+            },
+            '辛': {
+                name: '輝く宝石', reading: 'かのと', emoji: '💎', bg: '#F2ECFA', subColor: '#8F73B5',
+                catchcopy: '繊細な美意識を秘めた、気品あふれるキラキラさん',
+                desc: '美しく磨き上げられた「宝石」や「アクセサリー」のタイプ。自分なりのこだわりや高い美意識を持っており、自然と品のある雰囲気をまとっています。努力家で、見えないところでコツコツ自分を磨く頑張り屋さんです。',
+                strength: '洗練されたセンスと鋭い直感。小さな変化や本物の価値を見抜く目を持っています。',
+                caution: '理想が高い分、自分にも人にも厳しくなりがち。たまには「まあいっか」と緩める時間も大切にね。',
+                love: '自分を大切にしてくれる誠実な人に惹かれます。ロマンチックで美しい思い出を共有できる恋が◎。',
+                work: '美容、ファッション、アート、企画、編集など、美しさやクオリティを追求するお仕事にぴったり。',
+                fortune: '自分を丁寧にケアすることでオーラがさらにアップ！お気に入りの小物を身につけてみて。'
+            },
+            '壬': {
+                name: '大きな海', reading: 'みずのえ', emoji: '🌊', bg: '#E1F2FA', subColor: '#4A96BD',
+                catchcopy: '自由自在に夢を運ぶ、スケール大きなアイデアマン',
+                desc: '広く深く、どこまでも続く「海」や「大きな川」のタイプ。枠にとらわれない自由な発想と、どんな人も受け入れる大きな器を持っています。変化を恐れず、新しい世界へどんどん飛び出していける冒険家です。',
+                strength: '圧倒的な包容力と発想力！ピンチの時でも流れを変えて乗り切るしなやかさがあります。',
+                caution: '気分が変わりやすく、束縛されるとエネルギーが枯れちゃいます。自分だけの自由な時間を確保してね。',
+                love: 'お互いの自由を尊重できる、風通しの良い関係がベスト。一緒に旅をするような恋が似合います。',
+                work: '旅行、貿易、メディア、SNS、グローバル系など、動きや変化のあるお仕事で大成功の予感。',
+                fortune: '新しい場所へお出かけしたり、いつもと違うルートを通ったりすると、素敵なひらめきが降ってきます。'
+            },
+            '癸': {
+                name: '恵みの雨', reading: 'みずのと', emoji: '💧', bg: '#E6F5F8', subColor: '#4CA3B3',
+                catchcopy: 'そっと心を潤す、知性と癒しの天使タイプ',
+                desc: '草木に優しく降り注ぐ「雨」や「朝露」「しずく」のタイプ。知的で落ち着いていて、周りの状況をよく見ています。控えめで穏やかな印象ですが、コツコツと知識や信頼を積み重ねて、最後は大きな海へとたどり着く底力があります。',
+                strength: '深い愛情と奉仕の精神、そして高い学習能力。相手が求めることを自然と感じ取ってサポートできます。',
+                caution: '周りの空気を吸い込みすぎて疲れやすいことも。一人の静かな時間や、お風呂・睡眠を大切にしてね。',
+                love: '相手を深く理解しようとする献身的なタイプ。穏やかに安心できる相手となら長く幸せが続きます。',
+                work: '研究、執筆、教育、医療、ヒーリング、データ分析など、静かな集中力を活かせるお仕事が◎。',
+                fortune: '心に「潤い」を与えることが開運のカギ。好きな音楽や香り、お茶の時間で自分を甘やかしてあげて。'
+            }
+        };
+
+        const GOGYO_META = {
+            '木': { icon: '🌿', color: '#7DCEA0', label: '木（成長・優しさ）', lucky: 'パステルグリーン・若草色', advice: '新しい学びや観葉植物・お散歩がエネルギー補給に◎。' },
+            '火': { icon: '🔥', color: '#F79992', label: '火（情熱・明るさ）', lucky: 'コーラルピンク・オレンジ', advice: '笑顔で人と話す時間や、キャンドル・朝日を浴びると運気UP。' },
+            '土': { icon: '🪨', color: '#E0C080', label: '土（安心・安定感）', lucky: 'クリーム・ベージュ・イエロー', advice: '美味しいご飯と十分な睡眠で「心の土台」を整えてみて。' },
+            '金': { icon: '✨', color: '#B5B8C9', label: '金（決断・美意識）', lucky: 'ホワイト・シルバー・ゴールド', advice: 'お部屋の片付けやお気に入りのアクセサリーで気分がスッキリ。' },
+            '水': { icon: '💧', color: '#85C1E9', label: '水（知性・柔軟さ）', lucky: 'アイスブルー・ラベンダー', advice: 'お風呂にゆっくり浸かる・日記を書くなど、静かな時間が吉。' }
+        };
+
+        // ==========================================
+        // 2. フォーム初期化（生年月日プルダウン）
+        // ==========================================
+        const yearSelect = document.getElementById('birth-year');
+        const monthSelect = document.getElementById('birth-month');
+        const daySelect = document.getElementById('birth-day');
+
+        const currentYear = new Date().getFullYear();
+        for (let y = currentYear; y >= 1940; y--) {
+            const opt = document.createElement('option');
+            opt.value = y;
+            opt.textContent = `${y}年`;
+            if (y === 1995) opt.selected = true;
+            yearSelect.appendChild(opt);
+        }
+        for (let m = 1; m <= 12; m++) {
+            const opt = document.createElement('option');
+            opt.value = m;
+            opt.textContent = `${m}月`;
+            monthSelect.appendChild(opt);
+        }
+        function updateDays() {
+            const y = parseInt(yearSelect.value, 10);
+            const m = parseInt(monthSelect.value, 10);
+            const daysInMonth = new Date(y, m, 0).getDate();
+            const currentVal = parseInt(daySelect.value, 10) || 1;
+            daySelect.innerHTML = '';
+            for (let d = 1; d <= daysInMonth; d++) {
+                const opt = document.createElement('option');
+                opt.value = d;
+                opt.textContent = `${d}日`;
+                if (d === Math.min(currentVal, daysInMonth)) opt.selected = true;
+                daySelect.appendChild(opt);
+            }
+        }
+        yearSelect.addEventListener('change', updateDays);
+        monthSelect.addEventListener('change', updateDays);
+        updateDays();
+
+        // ==========================================
+        // 3. 四柱推命の計算ロジック（節入り近似）
+        // ==========================================
+        const SETSUIRI_DAYS = {
+            1: 6, 2: 4, 3: 6, 4: 5, 5: 6, 6: 6,
+            7: 7, 8: 8, 9: 8, 10: 8, 11: 7, 12: 7
+        };
+
+        function getJulianDayNumber(year, month, day) {
+            const a = Math.floor((14 - month) / 12);
+            const y = year + 4800 - a;
+            const m = month + 12 * a - 3;
+            return day + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045;
+        }
+
+        function calculateShichu(year, month, day, hourVal) {
+            let sYear = year;
+            if (month < 2 || (month === 2 && day < SETSUIRI_DAYS[2])) {
+                sYear = year - 1;
+            }
+            const yearIdx = (sYear - 4) % 60;
+            const yearStemIdx = (yearIdx % 10 + 10) % 10;
+            const yearBranchIdx = (yearIdx % 12 + 12) % 12;
+
+            let sMonth = month;
+            if (day < SETSUIRI_DAYS[month]) {
+                sMonth = month - 1;
+                if (sMonth === 0) sMonth = 12;
+            }
+            const monthOffset = (sMonth + 10) % 12;
+            const monthBranchIdx = (monthOffset + 2) % 12;
+            const firstMonthStemIdx = ((yearStemIdx % 5) * 2 + 2) % 10;
+            const monthStemIdx = (firstMonthStemIdx + monthOffset) % 10;
+
+            const jdn = getJulianDayNumber(year, month, day);
+            const baseJdn = getJulianDayNumber(2000, 1, 7);
+            const dayDiff = jdn - baseJdn;
+            const dayStemIdx = ((dayDiff % 10) + 10) % 10;
+            const dayBranchIdx = ((dayDiff % 12) + 12) % 12;
+
+            let hourPillar = null;
+            if (hourVal !== 'unknown') {
+                const h = parseInt(hourVal, 10);
+                const hourBranchIdx = Math.floor(((h + 1) % 24) / 2);
+                const firstHourStemIdx = ((dayStemIdx % 5) * 2) % 10;
+                const hourStemIdx = (firstHourStemIdx + hourBranchIdx) % 10;
+                hourPillar = {
+                    stem: STEMS[hourStemIdx],
+                    branch: BRANCHES[hourBranchIdx]
+                };
+            }
+
+            const result = {
+                year: { stem: STEMS[yearStemIdx], branch: BRANCHES[yearBranchIdx] },
+                month: { stem: STEMS[monthStemIdx], branch: BRANCHES[monthBranchIdx] },
+                day: { stem: STEMS[dayStemIdx], branch: BRANCHES[dayBranchIdx] },
+                hour: hourPillar
+            };
+
+            const counts = { '木': 0, '火': 0, '土': 0, '金': 0, '水': 0 };
+            const pillars = [result.year, result.month, result.day];
+            if (result.hour) pillars.push(result.hour);
+
+            pillars.forEach(p => {
+                counts[STEM_GOGYO[p.stem]] += 1;
+                counts[BRANCH_GOGYO[p.branch]] += 1;
+            });
+
+            return { pillars: result, counts, total: pillars.length * 2 };
+        }
+
+        // ==========================================
+        // 4. 結果表示・開運アドバイス・シェア処理
+        // ==========================================
+        let lastShareText = '';
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(showToast._timer);
+            showToast._timer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-2');
+            }, 2200);
+        }
+
+        function buildPillarCard(label, role, pillar, isMain = false) {
+            if (!pillar) {
+                return `
+                    <div class="rounded-2xl p-3 bg-lavender/15 border border-dashed border-lavenderDark/50 flex flex-col justify-between">
+                        <div class="text-[10px] font-bold text-lavenderDark">${label}</div>
+                        <div class="text-[10px] text-textLight my-1">${role}</div>
+                        <div class="text-xl font-bold text-lavenderDark">？・？</div>
+                        <div class="text-[10px] text-textLight bg-white/80 rounded-lg py-1 px-1 mt-1">時間不明</div>
+                    </div>
+                `;
+            }
+            const info = DAY_MASTER_INFO[pillar.stem];
+            return `
+                <div class="rounded-2xl p-3 ${isMain ? 'bg-sakura/25 border-2 border-sakuraDark' : 'bg-cream border border-sakura/50'} flex flex-col justify-between">
+                    <div class="text-[10px] font-bold ${isMain ? 'text-sakuraDark' : 'text-textMain'}">${label}</div>
+                    <div class="text-[10px] text-textLight leading-tight my-1">${role}</div>
+                    <div class="text-lg font-bold text-textMain tracking-wider">${pillar.stem}・${pillar.branch}</div>
+                    <div class="text-[10px] text-textMain bg-white/90 rounded-lg py-1.5 px-1 mt-1.5 leading-snug border border-sakura/30">
+                        <div class="font-bold">${info.emoji} ${info.name}</div>
+                        <div class="text-textLight">${BRANCH_SHORT[pillar.branch]}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        document.getElementById('fortune-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nickname = document.getElementById('nickname').value.trim();
+            const year = parseInt(yearSelect.value, 10);
+            const month = parseInt(monthSelect.value, 10);
+            const day = parseInt(daySelect.value, 10);
+            const hourVal = document.getElementById('birth-hour').value;
+
+            const { pillars, counts, total } = calculateShichu(year, month, day, hourVal);
+            const dayInfo = DAY_MASTER_INFO[pillars.day.stem];
+            const dayGogyo = STEM_GOGYO[pillars.day.stem];
+
+            // 1. 本質カード
+            document.getElementById('res-name-label').textContent = nickname ? `${nickname}さんの鑑定結果` : 'あなたの鑑定結果';
+            const iconEl = document.getElementById('res-element-icon');
+            iconEl.textContent = dayInfo.emoji;
+            iconEl.style.backgroundColor = dayInfo.bg;
+
+            document.getElementById('res-element-title').textContent = `${dayInfo.name}タイプ`;
+            const subEl = document.getElementById('res-element-sub');
+            subEl.textContent = `${pillars.day.stem}（${dayInfo.reading}）・${dayInfo.catchcopy}`;
+            subEl.style.backgroundColor = dayInfo.bg;
+            subEl.style.color = dayInfo.subColor;
+
+            document.getElementById('res-desc').textContent = dayInfo.desc;
+            document.getElementById('res-strength').textContent = dayInfo.strength;
+            document.getElementById('res-caution').textContent = dayInfo.caution;
+
+            // 2. 命式表（時・日・月・年の順で表示）
+            const grid = document.getElementById('meishiki-grid');
+            grid.innerHTML = [
+                buildPillarCard('時柱', '隠れた才能・私服の顔', pillars.hour, false),
+                buildPillarCard('日柱 ★本質', 'いちばん大事な自分', pillars.day, true),
+                buildPillarCard('月柱', '性格のクセ・お仕事', pillars.month, false),
+                buildPillarCard('年柱', '第一印象・ルーツ', pillars.year, false)
+            ].join('');
+
+            document.getElementById('unknown-hour-note').classList.toggle('hidden', Boolean(pillars.hour));
+
+            // 3. 五行バランスバー
+            const barsContainer = document.getElementById('gogyo-bars');
+            barsContainer.innerHTML = '';
+            let minKey = '木';
+            let minCount = Infinity;
+
+            Object.keys(GOGYO_META).forEach(key => {
+                const meta = GOGYO_META[key];
+                const count = counts[key];
+                if (count < minCount) {
+                    minCount = count;
+                    minKey = key;
+                }
+                const pct = Math.round((count / total) * 100);
+                const row = document.createElement('div');
+                row.innerHTML = `
+                    <div class="flex items-center justify-between text-xs mb-1">
+                        <span class="font-bold text-textMain">${meta.icon} ${meta.label}</span>
+                        <span class="text-textLight font-medium">${count}個（${pct}%）</span>
+                    </div>
+                    <div class="w-full h-3 rounded-full bg-cream border border-sakura/40 overflow-hidden">
+                        <div class="bar-fill h-full rounded-full" style="width: 0%; background-color: ${meta.color};" data-width="${pct}%"></div>
+                    </div>
+                `;
+                barsContainer.appendChild(row);
+            });
+
+            requestAnimationFrame(() => {
+                barsContainer.querySelectorAll('.bar-fill').forEach(el => {
+                    el.style.width = el.dataset.width;
+                });
+            });
+
+            const lackingMeta = GOGYO_META[minKey];
+            document.getElementById('gogyo-advice').textContent =
+                `いま少し控えめなのは「${lackingMeta.label}」のエネルギー。${lackingMeta.advice}`;
+            document.getElementById('lucky-color-badge').textContent =
+                `${GOGYO_META[dayGogyo].lucky} / ${lackingMeta.lucky.split('・')[0]}`;
+
+            // 4. 暮らしと恋のヒント
+            document.getElementById('res-love').textContent = dayInfo.love;
+            document.getElementById('res-work').textContent = dayInfo.work;
+            document.getElementById('res-fortune').textContent = dayInfo.fortune;
+
+            // シェア用テキスト生成
+            const who = nickname ? `${nickname}さんは` : '私は';
+            lastShareText =
+                `🌸ゆるっと四柱推命🌸\n` +
+                `${who} ${dayInfo.emoji}「${dayInfo.name}（${pillars.day.stem}）」タイプでした！\n` +
+                `✨ ${dayInfo.catchcopy}\n\n` +
+                `みんなも占ってみてね👇\n${window.location.href}`;
+
+            // 表示切り替え
+            document.getElementById('input-section').classList.add('hidden');
+            const resultSection = document.getElementById('result-section');
+            resultSection.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // LINEシェア
+        document.getElementById('btn-line-share').addEventListener('click', function() {
+            if (!lastShareText) return;
+            const url = 'https://line.me/R/msg/text/?' + encodeURIComponent(lastShareText);
+            window.open(url, '_blank', 'noopener,noreferrer');
+        });
+
+        // コピー
+        document.getElementById('btn-copy').addEventListener('click', function() {
+            if (!lastShareText) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(lastShareText)
+                    .then(() => showToast('結果をコピーしました！'))
+                    .catch(() => fallbackCopy(lastShareText));
+            } else {
+                fallbackCopy(lastShareText);
+            }
+        });
+
+        function fallbackCopy(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('結果をコピーしました！');
+        }
+
+        // もう一度占う
+        document.getElementById('btn-retry').addEventListener('click', function() {
+            document.getElementById('result-section').classList.add('hidden');
+            document.getElementById('input-section').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
