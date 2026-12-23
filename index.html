@@ -257,6 +257,19 @@
                 </details>
             </div>
 
+            <!-- 人生の波（転機・結婚・財運・健康） -->
+            <div class="soft-card rounded-3xl p-5 sm:p-6 space-y-3.5">
+                <div class="flex items-center justify-between gap-2">
+                    <h3 class="text-base font-bold text-textMain">⏳ 人生の波（4つのタイミング目安）</h3>
+                    <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-lavender/40 text-lavenderDark">天気予報スタイル</span>
+                </div>
+                <p class="text-[11px] text-textLight">
+                    生年月日と五行の巡りから算出した<strong>目安の時期</strong>です。断定ではなく「動きどき・整えどき」のヒントとしてどうぞ。
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="life-waves"></div>
+            </div>
+
             <!-- 五行バランス -->
             <div class="soft-card rounded-3xl p-5 sm:p-6">
                 <h3 class="text-base font-bold text-textMain mb-3">🌈 五行（ごぎょう）バランス</h3>
@@ -326,126 +339,16 @@
         const BRANCH_SHORT = { '子':'🐭ねずみ','丑':'🐮うし','寅':'🐯とら','卯':'🐰うさぎ','辰':'🐲たつ','巳':'🐍へび','午':'🐴うま','未':'🐑ひつじ','申':'🐵さる','酉':'🐔とり','戌':'🐶いぬ','亥':'🐗いのしし' };
 
         const DAY_MASTER_INFO = {
-            '甲': {
-                name:'大きな木', reading:'きのえ', emoji:'🌳', bg:'#E3F5EC', subColor:'#52A87A',
-                catchcopy:'まっすぐ空へ伸びる、頼れるリーダー', trait:'芯が通った一本気', workRole:'企画・育成・旗振り', rest:'緑の多い公園で散歩',
-                desc:'大地にしっかり根を張り、前へ進む大樹タイプ。', strength:'誠実で責任感が強い。', caution:'頑固になりすぎないよう柔軟さも意識。',
-                love:'一途で守るタイプ。',
-                loveDetail:'駆け引きよりも誠実な言葉や行動で信頼を積み重ねます。相性がいいのは「草花（乙）」「雨（癸）」のように寄り添ってくれる相手。言葉にしない本音は、少しだけ素直に伝えると距離が縮まります。',
-                work:'教育・企画・リーダー役。',
-                workDetail:'ゼロから骨組みを作る仕事や、後輩の成長を見守る立場で力を発揮します。細かい作業を一人で抱え込みすぎず、段取りを共有すると評価が安定します。',
-                homeTip:'観葉植物や木のトレーなど、自然素材をひとつ置くと気持ちが落ち着きます。',
-                fortune:'焦らず土台を育てる時期。',
-                fortuneDetail:'今は派手な勝負より、日々のルーティンや学びを丁寧に続けるほど後々の伸びしろが大きくなります。'
-            },
-            '乙': {
-                name:'可憐な草花', reading:'きのと', emoji:'🌷', bg:'#FFE8F0', subColor:'#E07A9F',
-                catchcopy:'しなやかに咲く、愛され上手の調和家', trait:'空気を読む気配り上手', workRole:'調整・広報・デザイン', rest:'花や雑貨で気分転換',
-                desc:'周囲と調和しながら花を咲かせる草花タイプ。', strength:'気配りと協調性が抜群。', caution:'無理して合わせすぎないこと。',
-                love:'寄り添い型の優しい恋。',
-                loveDetail:'相手の機嫌や変化を察するのが得意で、一緒にいると安心感を与えます。「大きな木（甲）」や「海（壬）」の包容力と好相性。我慢が溜まる前に小さな希望を共有すると長続きします。',
-                work:'デザイン・接客・サポート。',
-                workDetail:'人と人の間をつなぐ調整役や、見た目の心地よさ・言葉選びを磨く仕事で輝きます。意見を伝えるときは「私はこう思う」と主語を小さくすると通りやすいです。',
-                homeTip:'季節の花や香りのよいハンドクリームなど、五感が喜ぶアイテムを身近に。',
-                fortune:'直感で動くほどご縁が広がる。',
-                fortuneDetail:'「ちょっと気になる」という小さな感覚を大切にすると、思いがけない応援や楽しい誘いにつながります。'
-            },
-            '丙': {
-                name:'明るい太陽', reading:'ひのえ', emoji:'☀️', bg:'#FFF0DB', subColor:'#E89242',
-                catchcopy:'周りをパッと照らすムードメーカー', trait:'場を明るくする発信力', workRole:'営業・司会・プロデュース', rest:'日向ぼっこや運動',
-                desc:'明るく存在感たっぷりの太陽タイプ。', strength:'前向きで行動力がある。', caution:'熱しやすく冷めやすい点に注意。',
-                love:'素直で楽しい恋が似合う。',
-                loveDetail:'隠し事が少なく、一緒に笑える時間を何より大切にします。「大地（己）」や「雨（癸）」のように受け止め上手な相手と好相性。相手のペースを聞く余裕を持つとさらに魅力が増します。',
-                work:'広報・発信・エンタメ。',
-                workDetail:'情報発信や企画の立ち上げ、場を盛り上げる役割に強みがあります。飽きっぽさを防ぐため、小さなマイルストーンをいくつも作っておくと完走しやすくなります。',
-                homeTip:'朝はカーテンを開けて光を浴び、夜は照明を少し落とすメリハリがおすすめ。',
-                fortune:'笑顔が最大の開運スイッチ。',
-                fortuneDetail:'迷ったら「自分が一番ワクワクする方」を選ぶと流れが整います。無理に完璧を目指さなくて大丈夫です。'
-            },
-            '丁': {
-                name:'ろうそくの灯火', reading:'ひのと', emoji:'🕯️', bg:'#FDE8E8', subColor:'#D96B78',
-                catchcopy:'静かに心に寄り添う感性派', trait:'繊細な洞察と美意識', workRole:'編集・研究・創作', rest:'照明を落として音楽',
-                desc:'繊細な感性と熱い芯を持つ灯火タイプ。', strength:'観察力と表現力が豊か。', caution:'抱え込まず誰かに話して。',
-                love:'深い信頼を育む恋。',
-                loveDetail:'表面的な盛り上がりより、静かに心を重ねる時間を好みます。「木（甲・乙）」や「金（庚・辛）」と惹かれやすい傾向。不安を脳内で膨らませる前に、短いメモに書き出すと整理できます。',
-                work:'創作・分析・美容。',
-                workDetail:'文章・デザイン・リサーチなど、細部の違和感に気づける力が武器になります。大人数の会議より、少人数や集中できる環境で本領を発揮します。',
-                homeTip:'間接照明やキャンドル風のライトで、一日の終わりに「オフの合図」を作りましょう。',
-                fortune:'好きを突き詰めると道が開ける。',
-                fortuneDetail:'誰かの基準ではなく、自分の美意識にかなう選択をひとつ増やすことで、静かな自信が育ちます。'
-            },
-            '戊': {
-                name:'どっしりした山', reading:'つちのえ', emoji:'⛰️', bg:'#F5EDE1', subColor:'#A68358',
-                catchcopy:'揺るがない安心感を持つ存在', trait:'動じない包容力', workRole:'管理・不動産・相談役', rest:'眺めの良い場所で深呼吸',
-                desc:'頼りがいのある大きな山タイプ。', strength:'安定感と継続力。', caution:'変化に慎重になりすぎないこと。',
-                love:'落ち着いて守る関係。',
-                loveDetail:'派手な演出よりも、約束を守る姿勢や生活の安定感で愛を示します。「太陽（丙）」や「草花（乙）」と穏やかな関係を築きやすいです。感謝を言葉にすると温かさが倍増します。',
-                work:'管理・土台づくり。',
-                workDetail:'長期計画の設計、ルール整備、相談役など「ブレない軸」が求められる場面で頼られます。新しいツールややり方は、まずお試し期間を設けると取り入れやすいです。',
-                homeTip:'床やテーブルの上をスッキリさせ、視界に余白を作ると心が軽くなります。',
-                fortune:'積み重ねが実を結ぶとき。',
-                fortuneDetail:'すぐ結果が見えなくても、これまで守ってきた習慣が確かな信用になっています。今は歩幅を崩さず進みましょう。'
-            },
-            '己': {
-                name:'豊かな大地', reading:'つちのと', emoji:'🌾', bg:'#FAF3DC', subColor:'#B89B4D',
-                catchcopy:'誰かの夢を育む実務家', trait:'育てる力と実務力', workRole:'教育・事務・サポート', rest:'おいしい定食と睡眠',
-                desc:'多才で面倒見の良い大地タイプ。', strength:'柔軟な対応力と吸収力。', caution:'抱え込みすぎたら絞ってOK。',
-                love:'家庭的で温かい恋。',
-                loveDetail:'日常のケアや気遣いが自然にでき、一緒に暮らすイメージが湧きやすいタイプ。「太陽（丙）」や「海（壬）」とバランスが取りやすいです。自分の休息も予定に入れておくと◎。',
-                work:'事務・医療・教育。',
-                workDetail:'複数の情報を整理して形にする力や、相手の課題に合わせてサポートする力が抜群です。「頼まれごとを全部引き受けない」ルールを作ると余裕が生まれます。',
-                homeTip:'お気に入りの食器や温かいスープなど、食卓まわりの満足度を上げると整います。',
-                fortune:'暮らしを整えると運気UP。',
-                fortuneDetail:'生活リズムが整うほど判断力も冴えてきます。今日は「やらないこと」をひとつ決めるのもおすすめです。'
-            },
-            '庚': {
-                name:'鋭い鋼・鉱石', reading:'かのえ', emoji:'⚔️', bg:'#EAEFF5', subColor:'#6B7E96',
-                catchcopy:'まっすぐ未来を切り開く行動派', trait:'決断とスピード感', workRole:'推進・交渉・専門職', rest:'サウナや運動で発散',
-                desc:'サバサバした決断力のある鋼タイプ。', strength:'行動力と正義感。', caution:'言葉は少しやわらかめに。',
-                love:'対等でさっぱりした関係。',
-                loveDetail:'依存しすぎず、お互いの自立を尊重できる関係を好みます。「雨（癸）」や「大地（己）」がクールダウンを助けてくれます。結論の前に「気持ちはわかるよ」と一言添えると◎。',
-                work:'推進・交渉・専門職。',
-                workDetail:'課題の切り分けや交渉、スピード重視の判断で圧倒的な推進力を出します。成果が出たら、意識して仲間へのねぎらいを共有するとさらに味方が増えます。',
-                homeTip:'体を動かして汗をかいたあとのシャワーや、シンプルなインテリアがリセットに効きます。',
-                fortune:'挑戦するほど魅力が磨かれる。',
-                fortuneDetail:'迷いを抱えたまま待つより、小さく試して修正する方が今のあなたには合っています。'
-            },
-            '辛': {
-                name:'輝く宝石', reading:'かのと', emoji:'💎', bg:'#F2ECFA', subColor:'#8F73B5',
-                catchcopy:'気品あふれるこだわり派', trait:'研ぎ澄まされた美意識', workRole:'品質管理・美容・審美', rest:'お気に入りの香りと入浴',
-                desc:'美意識と芯の強さを持つ宝石タイプ。', strength:'本物を見抜く目。', caution:'「まあいっか」も大切に。',
-                love:'誠実さを大切にする恋。',
-                loveDetail:'言葉の端々や礼儀正しさに惹かれ、丁寧に向き合ってくれる人を求めます。「水（壬・癸）」や「土（戊）」と落ち着いた相性。完璧主義を少し緩めると甘えやすくなります。',
-                work:'美容・編集・審美。',
-                workDetail:'クオリティの仕上げ、ブランド感の統一、言語化の精度など「最後のひと磨き」で差をつけます。自分の基準を言語化して共有すると周囲も動きやすくなります。',
-                homeTip:'お気に入りのマグやタオルなど、触れるたびに気分が上がるものを厳選してみて。',
-                fortune:'自分ケアでオーラが上昇。',
-                fortuneDetail:'外側の評価を追うより、自分が誇れる小さな基準を守ることで次のステージへ進めます。'
-            },
-            '壬': {
-                name:'大きな海', reading:'みずのえ', emoji:'🌊', bg:'#E1F2FA', subColor:'#4A96BD',
-                catchcopy:'自由自在なアイデアマン', trait:'スケールの大きい発想', workRole:'新規事業・旅・メディア', rest:'水辺や遠出でリセット',
-                desc:'大きく柔軟な海タイプ。', strength:'包容力と発想力。', caution:'縛られすぎない工夫を。',
-                love:'自由を尊重し合う恋。',
-                loveDetail:'マンネリを嫌い、新しい体験を共有できる相手に心惹かれます。「草花（乙）」や「太陽（丙）」と刺激し合える相性。連絡頻度や距離感のルールを最初にすり合わせると安心です。',
-                work:'新規・旅・メディア。',
-                workDetail:'枠にとらわれない発想や、状況に合わせてやり方を変える柔軟性が強みです。日常のルーティンは仕組み化しておくと、創造力にエネルギーを回せます。',
-                homeTip:'海や川の写真・青系のファブリック、週末のちょっとした遠出が気の流れを良くします。',
-                fortune:'お出かけでひらめきが来る。',
-                fortuneDetail:'考え込んで止まったときは、場所を変えるのが一番の近道。新しい景色が次のヒントをくれます。'
-            },
-            '癸': {
-                name:'恵みの雨', reading:'みずのと', emoji:'💧', bg:'#E6F5F8', subColor:'#4CA3B3',
-                catchcopy:'そっと心を潤す癒やし系', trait:'静かに染みる共感力', workRole:'分析・医療・カウンセリング', rest:'ひとり時間とお茶',
-                desc:'知的で優しい雨タイプ。', strength:'共感力と学習力。', caution:'疲れを溜める前に休養を。',
-                love:'穏やかに寄り添う恋。',
-                loveDetail:'相手の小さな変化に気づき、そっと支える優しさがあります。「木（甲・乙）」や「金（庚・辛）」と心地よい関係に。自分の本音を後回しにしすぎないのがポイントです。',
-                work:'研究・分析・支援。',
-                workDetail:'地道な調査、データ整理、丁寧なカウンセリングなど、誠実さが信頼につながる仕事に適性があります。静かに集中できる時間帯を確保すると成果が出やすいです。',
-                homeTip:'ハーブティーや白湯、加湿など「潤い」を意識した空間づくりが心身を癒やします。',
-                fortune:'静かな時間が心を整える。',
-                fortuneDetail:'人の期待に応え続けるよりも、自分の心がホッとする時間を守ることが開運につながります。'
-            }
+            '甲': { name:'大きな木', reading:'きのえ', emoji:'🌳', bg:'#E3F5EC', subColor:'#52A87A', catchcopy:'まっすぐ空へ伸びる、頼れるリーダー', trait:'芯が通った一本気', workRole:'企画・育成・旗振り', rest:'緑の多い公園で散歩', desc:'大地にしっかり根を張り、前へ進む大樹タイプ。', strength:'誠実で責任感が強い。', caution:'頑固になりすぎないよう柔軟さも意識。', love:'一途で守るタイプ。', loveDetail:'駆け引きよりも誠実な言葉や行動で信頼を積み重ねます。相性がいいのは「草花（乙）」「雨（癸）」のように寄り添ってくれる相手。', work:'教育・企画・リーダー役。', workDetail:'ゼロから骨組みを作る仕事や、後輩の成長を見守る立場で力を発揮します。', homeTip:'観葉植物や木のトレーなど、自然素材をひとつ置くと気持ちが落ち着きます。', fortune:'焦らず土台を育てる時期。', fortuneDetail:'日々のルーティンや学びを丁寧に続けるほど後々の伸びしろが大きくなります。', healthCare:'肝臓・肩こり・目の酷使に注意。ストレッチと深呼吸を。' },
+            '乙': { name:'可憐な草花', reading:'きのと', emoji:'🌷', bg:'#FFE8F0', subColor:'#E07A9F', catchcopy:'しなやかに咲く、愛され上手の調和家', trait:'空気を読む気配り上手', workRole:'調整・広報・デザイン', rest:'花や雑貨で気分転換', desc:'周囲と調和しながら花を咲かせる草花タイプ。', strength:'気配りと協調性が抜群。', caution:'無理して合わせすぎないこと。', love:'寄り添い型の優しい恋。', loveDetail:'相手の機嫌や変化を察するのが得意で、「大きな木（甲）」「海（壬）」と好相性。', work:'デザイン・接客・サポート。', workDetail:'人と人の間をつなぐ調整役や、見た目の心地よさを磨く仕事で輝きます。', homeTip:'季節の花や香りのよいハンドクリームなど、五感が喜ぶアイテムを身近に。', fortune:'直感で動くほどご縁が広がる。', fortuneDetail:'「ちょっと気になる」という小さな感覚を大切にすると応援につながります。', healthCare:'神経疲労・冷え・胃腸の張りが出やすいので温かい飲み物を。' },
+            '丙': { name:'明るい太陽', reading:'ひのえ', emoji:'☀️', bg:'#FFF0DB', subColor:'#E89242', catchcopy:'周りをパッと照らすムードメーカー', trait:'場を明るくする発信力', workRole:'営業・司会・プロデュース', rest:'日向ぼっこや運動', desc:'明るく存在感たっぷりの太陽タイプ。', strength:'前向きで行動力がある。', caution:'熱しやすく冷めやすい点に注意。', love:'素直で楽しい恋が似合う。', loveDetail:'隠し事が少なく、「大地（己）」「雨（癸）」のように受け止め上手な相手と好相性。', work:'広報・発信・エンタメ。', workDetail:'情報発信や企画の立ち上げ、場を盛り上げる役割に強みがあります。', homeTip:'朝はカーテンを開けて光を浴び、夜は照明を少し落とすメリハリがおすすめ。', fortune:'笑顔が最大の開運スイッチ。', fortuneDetail:'迷ったら「自分が一番ワクワクする方」を選ぶと流れが整います。', healthCare:'のぼせ・血圧・睡眠不足に注意。夜更かしを控えてクールダウン。' },
+            '丁': { name:'ろうそくの灯火', reading:'ひのと', emoji:'🕯️', bg:'#FDE8E8', subColor:'#D96B78', catchcopy:'静かに心に寄り添う感性派', trait:'繊細な洞察と美意識', workRole:'編集・研究・創作', rest:'照明を落として音楽', desc:'繊細な感性と熱い芯を持つ灯火タイプ。', strength:'観察力と表現力が豊か。', caution:'抱え込まず誰かに話して。', love:'深い信頼を育む恋。', loveDetail:'静かに心を重ねる時間を好み、「木（甲・乙）」「金（庚・辛）」と惹かれやすい傾向。', work:'創作・分析・美容。', workDetail:'文章・デザイン・リサーチなど、細部の違和感に気づける力が武器です。', homeTip:'間接照明やキャンドル風のライトで、一日の終わりに「オフの合図」を作りましょう。', fortune:'好きを突き詰めると道が開ける。', fortuneDetail:'自分の美意識にかなう選択をひとつ増やすことで、静かな自信が育ちます。', healthCare:'心臓・自律神経・乾燥に注意。香りと入浴で心を緩めて。' },
+            '戊': { name:'どっしりした山', reading:'つちのえ', emoji:'⛰️', bg:'#F5EDE1', subColor:'#A68358', catchcopy:'揺るがない安心感を持つ存在', trait:'動じない包容力', workRole:'管理・不動産・相談役', rest:'眺めの良い場所で深呼吸', desc:'頼りがいのある大きな山タイプ。', strength:'安定感と継続力。', caution:'変化に慎重になりすぎないこと。', love:'落ち着いて守る関係。', loveDetail:'約束を守る姿勢や生活の安定感で愛を示し、「太陽（丙）」「草花（乙）」と穏やかに。', work:'管理・土台づくり。', workDetail:'長期計画の設計、ルール整備、相談役など「ブレない軸」が求められる場面で頼られます。', homeTip:'床やテーブルの上をスッキリさせ、視界に余白を作ると心が軽くなります。', fortune:'積み重ねが実を結ぶとき。', fortuneDetail:'これまで守ってきた習慣が確かな信用になっています。歩幅を崩さず進みましょう。', healthCare:'消化器・むくみ・体重変動に注意。よく噛んで食べる習慣を。' },
+            '己': { name:'豊かな大地', reading:'つちのと', emoji:'🌾', bg:'#FAF3DC', subColor:'#B89B4D', catchcopy:'誰かの夢を育む実務家', trait:'育てる力と実務力', workRole:'教育・事務・サポート', rest:'おいしい定食と睡眠', desc:'多才で面倒見の良い大地タイプ。', strength:'柔軟な対応力と吸収力。', caution:'抱え込みすぎたら絞ってOK。', love:'家庭的で温かい恋。', loveDetail:'日常のケアや気遣いが自然にでき、「太陽（丙）」「海（壬）」とバランスが取りやすいです。', work:'事務・医療・教育。', workDetail:'複数の情報を整理して形にする力や、相手の課題に合わせてサポートする力が抜群。', homeTip:'お気に入りの食器や温かいスープなど、食卓まわりの満足度を上げると整います。', fortune:'暮らしを整えると運気UP。', fortuneDetail:'生活リズムが整うほど判断力も冴えてきます。今日は「やらないこと」をひとつ。', healthCare:'胃腸の疲れ・考えすぎによる頭痛に注意。おなかを温めて。' },
+            '庚': { name:'鋭い鋼・鉱石', reading:'かのえ', emoji:'⚔️', bg:'#EAEFF5', subColor:'#6B7E96', catchcopy:'まっすぐ未来を切り開く行動派', trait:'決断とスピード感', workRole:'推進・交渉・専門職', rest:'サウナや運動で発散', desc:'サバサバした決断力のある鋼タイプ。', strength:'行動力と正義感。', caution:'言葉は少しやわらかめに。', love:'対等でさっぱりした関係。', loveDetail:'お互いの自立を尊重できる関係を好み、「雨（癸）」「大地（己）」がクールダウンに。', work:'推進・交渉・専門職。', workDetail:'課題の切り分けや交渉、スピード重視の判断で圧倒的な推進力を出します。', homeTip:'体を動かして汗をかいたあとのシャワーや、シンプルなインテリアがリセットに効きます。', fortune:'挑戦するほど魅力が磨かれる。', fortuneDetail:'迷いを抱えたまま待つより、小さく試して修正する方が今のあなたには合っています。', healthCare:'呼吸器・肩や首のこり・ケガに注意。水分補給とストレッチを。' },
+            '辛': { name:'輝く宝石', reading:'かのと', emoji:'💎', bg:'#F2ECFA', subColor:'#8F73B5', catchcopy:'気品あふれるこだわり派', trait:'研ぎ澄まされた美意識', workRole:'品質管理・美容・審美', rest:'お気に入りの香りと入浴', desc:'美意識と芯の強さを持つ宝石タイプ。', strength:'本物を見抜く目。', caution:'「まあいっか」も大切に。', love:'誠実さを大切にする恋。', loveDetail:'言葉の端々や礼儀正しさに惹かれ、「水（壬・癸）」「土（戊）」と落ち着いた相性。', work:'美容・編集・審美。', workDetail:'クオリティの仕上げ、ブランド感の統一、言語化の精度で差をつけます。', homeTip:'お気に入りのマグやタオルなど、触れるたびに気分が上がるものを厳選してみて。', fortune:'自分ケアでオーラが上昇。', fortuneDetail:'外側の評価を追うより、自分が誇れる小さな基準を守ることで次のステージへ。', healthCare:'肌荒れ・喉の乾燥・緊張による食いしばりに注意。保湿と休息を。' },
+            '壬': { name:'大きな海', reading:'みずのえ', emoji:'🌊', bg:'#E1F2FA', subColor:'#4A96BD', catchcopy:'自由自在なアイデアマン', trait:'スケールの大きい発想', workRole:'新規事業・旅・メディア', rest:'水辺や遠出でリセット', desc:'大きく柔軟な海タイプ。', strength:'包容力と発想力。', caution:'縛られすぎない工夫を。', love:'自由を尊重し合う恋。', loveDetail:'マンネリを嫌い、新しい体験を共有できる相手に惹かれ、「草花（乙）」「太陽（丙）」と好相性。', work:'新規・旅・メディア。', workDetail:'枠にとらわれない発想や、状況に合わせてやり方を変える柔軟性が強みです。', homeTip:'海や川の写真・青系のファブリック、週末のちょっとした遠出が気の流れを良くします。', fortune:'お出かけでひらめきが来る。', fortuneDetail:'考え込んで止まったときは、場所を変えるのが一番の近道。新しい景色がヒントに。', healthCare:'冷え・むくみ・腎臓や下半身の疲れに注意。足首を温めて。' },
+            '癸': { name:'恵みの雨', reading:'みずのと', emoji:'💧', bg:'#E6F5F8', subColor:'#4CA3B3', catchcopy:'そっと心を潤す癒やし系', trait:'静かに染みる共感力', workRole:'分析・医療・カウンセリング', rest:'ひとり時間とお茶', desc:'知的で優しい雨タイプ。', strength:'共感力と学習力。', caution:'疲れを溜める前に休養を。', love:'穏やかに寄り添う恋。', loveDetail:'相手の小さな変化に気づき、「木（甲・乙）」「金（庚・辛）」と心地よい関係に。', work:'研究・分析・支援。', workDetail:'地道な調査、データ整理、丁寧なカウンセリングなど誠実さが信頼につながる仕事へ。', homeTip:'ハーブティーや白湯、加湿など「潤い」を意識した空間づくりが心身を癒やします。', fortune:'静かな時間が心を整える。', fortuneDetail:'人の期待に応え続けるよりも、自分の心がホッとする時間を守ることが開運に。', healthCare:'低体温・疲労感・むくみに注意。温かいスープと早めの就寝を。' }
         };
 
         const GOGYO_META = {
@@ -544,7 +447,64 @@
             const counts = { '木':0,'火':0,'土':0,'金':0,'水':0 };
             const list = [pillars.year, pillars.month, pillars.day].concat(hourPillar ? [hourPillar] : []);
             list.forEach(p => { counts[STEM_GOGYO[p.stem]]++; counts[BRANCH_GOGYO[p.branch]]++; });
-            return { pillars, counts, total: list.length * 2 };
+            return { pillars, counts, total: list.length * 2, dayStemIdx };
+        }
+
+        function buildLifeWaves(year, month, day, dayStemIdx, gender, minKey) {
+            const nowYear = new Date().getFullYear();
+            const currentAge = Math.max(0, nowYear - year);
+            const offset = (dayStemIdx % 5) + 1;
+            const genderOffset = gender === 'male' ? 2 : gender === 'female' ? 0 : 1;
+
+            const turnAge1 = 23 + offset;
+            const turnAge2 = 34 + offset;
+            const turnAge3 = 46 + offset;
+            const turnStart = currentAge < turnAge1 ? turnAge1 : currentAge < turnAge2 ? turnAge2 : turnAge3;
+
+            const marStart = 24 + ((dayStemIdx + genderOffset) % 6);
+            const marEnd = marStart + 5;
+
+            const wealthStart = 28 + ((month + dayStemIdx) % 7);
+            const wealthEnd = wealthStart + 6;
+
+            const healthCycle = (day + month) % 12;
+            const healthSeason = healthCycle < 3 ? '春先〜初夏' : healthCycle < 6 ? '梅雨〜真夏' : healthCycle < 9 ? '残暑〜秋口' : '晩秋〜真冬';
+            const healthAge = Math.max(currentAge + 1, Math.ceil((currentAge + 1) / 10) * 10);
+
+            return [
+                {
+                    icon: '🔀',
+                    title: '人生の転機期',
+                    bg: 'bg-lavender/20 border-lavender/60',
+                    titleColor: 'text-lavenderDark',
+                    period: `${turnStart}歳前後（${year + turnStart}年前後）`,
+                    note: `大運の切り替わりや役割の変化が起きやすい目安。引っ越し・転職・肩書きの見直しどきです。`
+                },
+                {
+                    icon: '💍',
+                    title: '結婚・ご縁の波',
+                    bg: 'bg-sakura/20 border-sakura/60',
+                    titleColor: 'text-sakuraDark',
+                    period: `${marStart}〜${marEnd}歳頃`,
+                    note: `価値観の合う相手と出会いやすく、関係が現実的に動きやすい目安。紹介や共通の趣味が鍵に。`
+                },
+                {
+                    icon: '💰',
+                    title: '財運・拡大期',
+                    bg: 'bg-peach/40 border-peach',
+                    titleColor: 'text-[#C97B53]',
+                    period: `${wealthStart}〜${wealthEnd}歳頃`,
+                    note: `収入源の広がりや投資・事業化の波が来やすい目安。攻める前に固定費と学びの棚卸しを。`
+                },
+                {
+                    icon: '🌿',
+                    title: '健康メンテナンス期',
+                    bg: 'bg-mint/25 border-mint/60',
+                    titleColor: 'text-mintDark',
+                    period: `${healthAge}歳の節目・${healthSeason}`,
+                    note: `「${GOGYO_META[minKey].label}」の疲れが出やすい目安。${DAY_MASTER_INFO[STEMS[dayStemIdx]].healthCare}`
+                }
+            ];
         }
 
         let currentDetailPillars = [];
@@ -583,8 +543,9 @@
             const month = parseInt(monthSelect.value, 10);
             const day = parseInt(daySelect.value, 10);
             const hourVal = document.getElementById('birth-hour').value;
+            const gender = document.querySelector('input[name="gender"]:checked')?.value || 'other';
 
-            const { pillars, counts, total } = calculateShichu(year, month, day, hourVal);
+            const { pillars, counts, total, dayStemIdx } = calculateShichu(year, month, day, hourVal);
             const dayInfo = DAY_MASTER_INFO[pillars.day.stem];
             const dayGogyo = STEM_GOGYO[pillars.day.stem];
 
@@ -649,6 +610,15 @@
             });
             requestAnimationFrame(() => bars.querySelectorAll('.bar-fill').forEach(el => el.style.width = el.dataset.w));
 
+            const waves = buildLifeWaves(year, month, day, dayStemIdx, gender, minKey);
+            document.getElementById('life-waves').innerHTML = waves.map(w => `
+                <div class="rounded-2xl border p-3.5 ${w.bg} space-y-1">
+                    <div class="text-xs font-bold ${w.titleColor}">${w.icon} ${w.title}</div>
+                    <div class="text-xs font-bold text-textMain">${w.period}</div>
+                    <p class="text-[11px] leading-relaxed text-textLight">${w.note}</p>
+                </div>
+            `).join('');
+
             document.getElementById('gogyo-advice').textContent = `控えめな「${GOGYO_META[minKey].label}」を補うと◎。${GOGYO_META[minKey].advice}`;
             document.getElementById('lucky-color-badge').textContent = `${GOGYO_META[dayGogyo].lucky} / ${GOGYO_META[minKey].lucky}`;
 
@@ -661,7 +631,7 @@
             document.getElementById('res-fortune-detail').textContent = dayInfo.fortuneDetail;
 
             const who = nickname ? `${nickname}さんは` : '私は';
-            lastShareText = `🌸ゆるっと四柱推命🌸\n${who} ${dayInfo.emoji}「${dayInfo.name}（${pillars.day.stem}）」タイプでした！\n✨ ${dayInfo.catchcopy}\n\n${location.href}`;
+            lastShareText = `🌸ゆるっと四柱推命🌸\n${who} ${dayInfo.emoji}「${dayInfo.name}（${pillars.day.stem}）」タイプでした！\n転機目安：${waves[0].period} / 財運：${waves[2].period}\n\n${location.href}`;
 
             document.getElementById('input-section').classList.add('hidden');
             document.getElementById('result-section').classList.remove('hidden');
