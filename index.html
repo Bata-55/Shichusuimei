@@ -4,13 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ゆるっと四柱推命 - あなただけの星のレシピ</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Zen Maru Gothic -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
-    
+
     <script>
         tailwind.config = {
             theme: {
@@ -29,7 +27,6 @@
                         peach: '#FFE5D9',
                         textMain: '#5C4B51',
                         textLight: '#8E7B82',
-                        goldSoft: '#E5C185'
                     }
                 }
             }
@@ -38,57 +35,53 @@
     <style>
         body {
             background-color: #FFF9F5;
-            background-image: 
+            background-image:
                 radial-gradient(#FFD6E0 1px, transparent 1px),
                 radial-gradient(#E6D9F2 1px, #FFF9F5 1px);
             background-size: 28px 28px;
             background-position: 0 0, 14px 14px;
             color: #5C4B51;
         }
-        
-        /* やわらかいカードシャドウ */
         .soft-card {
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.94);
             box-shadow: 0 10px 25px -5px rgba(242, 159, 181, 0.18), 0 8px 10px -6px rgba(179, 153, 212, 0.12);
             border: 1.5px solid #FFE8EE;
         }
-
-        /* ふわっと表示するアニメーション */
-        .fade-in {
-            animation: fadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        .date-select {
+            appearance: menulist;
+            -webkit-appearance: menulist;
+            cursor: pointer;
+            position: relative;
+            z-index: 20;
+            pointer-events: auto;
         }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(14px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* バーの伸びるアニメーション */
-        .bar-fill {
-            transition: width 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        /* LINE風ボタンスタイル */
-        .btn-line {
-            background-color: #06C755;
-            color: white;
-            box-shadow: 0 4px 12px rgba(6, 199, 85, 0.25);
-        }
-        .btn-line:active {
-            transform: scale(0.98);
-        }
-
-        /* 入力フォームのカスタムフォーカス */
-        select:focus, input:focus {
+        .date-select:focus {
             outline: none;
             border-color: #F29FB5;
             box-shadow: 0 0 0 3px rgba(255, 214, 224, 0.6);
+        }
+        .pillar-tile.active {
+            outline: 2.5px solid #B399D4;
+            background-color: #FAF5FF;
+        }
+        .btn-line {
+            background-color: #06C755;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(6, 199, 85, 0.25);
+        }
+        .bar-fill {
+            transition: width 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
         }
     </style>
 </head>
 <body class="min-h-screen antialiased pb-12">
 
-    <!-- ヘッダー -->
     <header class="w-full pt-8 pb-4 px-4 text-center">
         <div class="inline-flex items-center justify-center px-3 py-1 rounded-full bg-white/80 border border-sakura text-xs font-medium text-sakuraDark mb-2 shadow-sm">
             ✨ 専門用語ゼロでわかる ✨
@@ -102,41 +95,42 @@
     </header>
 
     <main class="max-w-lg mx-auto px-4">
-        
+
         <!-- 入力セクション -->
-        <section id="input-section" class="soft-card rounded-3xl p-5 sm:p-7 fade-in">
+        <section id="input-section" class="soft-card rounded-3xl p-5 sm:p-7">
             <div class="text-center mb-5">
                 <p class="text-sm text-textMain font-medium">プロフィールを入力してね 💌</p>
             </div>
 
             <form id="fortune-form" class="space-y-4">
-                <!-- ニックネーム -->
                 <div>
                     <label for="nickname" class="block text-xs font-bold text-textMain mb-1.5 ml-1">
                         ニックネーム <span class="font-normal text-textLight">（任意）</span>
                     </label>
                     <input type="text" id="nickname" placeholder="例：はなこ" maxlength="15"
-                        class="w-full rounded-2xl border border-sakura/70 bg-white px-4 py-3 text-sm text-textMain placeholder-textLight/60 transition">
+                        class="w-full rounded-2xl border border-sakura/70 bg-white px-4 py-3 text-sm text-textMain placeholder-textLight/60 focus:outline-none focus:border-sakuraDark">
                 </div>
 
-                <!-- 生年月日 -->
                 <div>
                     <label class="block text-xs font-bold text-textMain mb-1.5 ml-1">
                         生年月日 <span class="text-sakuraDark">*</span>
                     </label>
                     <div class="grid grid-cols-3 gap-2">
-                        <select id="birth-year" required class="w-full rounded-2xl border border-sakura/70 bg-white px-2 sm:px-3 py-3 text-sm text-textMain transition"></select>
-                        <select id="birth-month" required class="w-full rounded-2xl border border-sakura/70 bg-white px-2 sm:px-3 py-3 text-sm text-textMain transition"></select>
-                        <select id="birth-day" required class="w-full rounded-2xl border border-sakura/70 bg-white px-2 sm:px-3 py-3 text-sm text-textMain transition"></select>
+                        <select id="birth-year" aria-label="生まれ年" required
+                            class="date-select w-full rounded-2xl border border-sakura/70 bg-white px-2 sm:px-3 py-3 text-sm text-textMain"></select>
+                        <select id="birth-month" aria-label="生まれ月" required
+                            class="date-select w-full rounded-2xl border border-sakura/70 bg-white px-2 sm:px-3 py-3 text-sm text-textMain"></select>
+                        <select id="birth-day" aria-label="生まれ日" required
+                            class="date-select w-full rounded-2xl border border-sakura/70 bg-white px-2 sm:px-3 py-3 text-sm text-textMain"></select>
                     </div>
                 </div>
 
-                <!-- 出生時間 -->
                 <div>
                     <label for="birth-hour" class="block text-xs font-bold text-textMain mb-1.5 ml-1">
                         生まれた時間 <span class="font-normal text-textLight">（わからなくてもOK！）</span>
                     </label>
-                    <select id="birth-hour" class="w-full rounded-2xl border border-sakura/70 bg-white px-4 py-3 text-sm text-textMain transition">
+                    <select id="birth-hour"
+                        class="date-select w-full rounded-2xl border border-sakura/70 bg-white px-4 py-3 text-sm text-textMain">
                         <option value="unknown">わからない（時柱なしで見るよ）</option>
                         <option value="0">0:00〜0:59（子の刻・深夜）</option>
                         <option value="2">1:00〜2:59（丑の刻・深夜）</option>
@@ -154,7 +148,6 @@
                     </select>
                 </div>
 
-                <!-- 性別 -->
                 <div>
                     <label class="block text-xs font-bold text-textMain mb-1.5 ml-1">性別</label>
                     <div class="grid grid-cols-3 gap-2">
@@ -179,9 +172,8 @@
                     </div>
                 </div>
 
-                <!-- 鑑定ボタン -->
                 <div class="pt-3">
-                    <button type="submit" 
+                    <button type="submit"
                         class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#F7A8B8] via-[#E6B8D9] to-[#B399D4] text-white font-bold text-base shadow-lg hover:opacity-95 active:scale-[0.98] transition flex items-center justify-center gap-2">
                         <span>🔮</span> わたしの星を占う <span>✨</span>
                     </button>
@@ -195,24 +187,16 @@
         </section>
 
         <!-- 結果セクション -->
-        <section id="result-section" class="hidden space-y-5 fade-in">
-            
-            <!-- 1. あなたの本質（日干） -->
+        <section id="result-section" class="hidden space-y-5">
             <div class="soft-card rounded-3xl p-5 sm:p-6 text-center relative overflow-hidden">
                 <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-sakura via-lavender to-mint"></div>
-                
                 <p id="res-name-label" class="text-xs font-bold text-lavenderDark mb-1 mt-1"></p>
                 <div class="inline-block px-3 py-1 rounded-full bg-sakura/30 text-[11px] font-bold text-textMain mb-2">
                     あなたの本質（日干・にっかん）
                 </div>
-                <p class="text-[11px] text-textLight mb-3">つまり「生まれた日のエネルギー」＝ あなたそのもの！</p>
-
-                <!-- 自然界のアイコン -->
                 <div id="res-element-icon" class="w-24 h-24 mx-auto rounded-full flex items-center justify-center text-5xl shadow-inner border-4 border-white mb-3"></div>
-                
                 <h2 id="res-element-title" class="text-2xl font-bold text-textMain mb-1"></h2>
                 <p id="res-element-sub" class="text-xs font-bold px-3 py-1 rounded-full inline-block mb-4"></p>
-                
                 <div class="text-left bg-cream/90 rounded-2xl p-4 border border-sakura/40 space-y-3">
                     <p id="res-desc" class="text-sm leading-relaxed text-textMain"></p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
@@ -228,43 +212,57 @@
                 </div>
             </div>
 
-            <!-- 2. 命式表（4つの柱） -->
+            <!-- 命式表＋詳しい説明＆見るコツ -->
             <div class="soft-card rounded-3xl p-5 sm:p-6">
-                <div class="flex items-center justify-between mb-1">
-                    <h3 class="text-base font-bold text-textMain flex items-center gap-1.5">
-                        <span>📜</span> あなたの命式表（めいしき）
-                    </h3>
-                </div>
-                <p class="text-[11px] text-textLight mb-4">
-                    生まれた「時・日・月・年」に宿る星。漢字の下に<strong>やさしい言い換え</strong>を添えているので、知識ゼロでも大丈夫！
-                </p>
-
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center" id="meishiki-grid">
-                    <!-- JSで動的生成 -->
-                </div>
+                <h3 class="text-base font-bold text-textMain mb-1">📜 あなたの命式表（めいしき）</h3>
+                <p class="text-[11px] text-textLight mb-4">柱をタップすると詳しい読み解きが開きます。</p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center" id="meishiki-grid"></div>
+                <div id="pillar-detail" class="mt-3 rounded-2xl bg-cream/90 border border-sakura/50 p-3.5 text-xs text-textMain leading-relaxed"></div>
                 <div id="unknown-hour-note" class="hidden mt-3 text-[11px] text-textLight bg-lavender/20 rounded-xl p-2.5 text-center">
-                    ※ 生まれた時間が不明なため、時柱は「お楽しみ（？）」にしています。年・月・日の3つの柱でもバッチリ本質がわかりますよ✨
+                    ※ 生まれた時間が不明なため、時柱は「お楽しみ（？）」にしています。
                 </div>
+
+                <details class="mt-4 rounded-2xl bg-lavender/15 border border-lavenderDark/30 overflow-hidden" open>
+                    <summary class="px-4 py-3 text-xs font-bold text-textMain flex items-center justify-between cursor-pointer select-none">
+                        <span>📖 4つの柱ってなに？（詳しい説明＆見るコツ）</span>
+                        <span class="text-lavenderDark text-[10px]">タップで開閉</span>
+                    </summary>
+                    <div class="px-4 pb-4 pt-1 space-y-3 text-[11px] text-textMain leading-relaxed border-t border-lavenderDark/15">
+                        <div class="space-y-2 pt-2">
+                            <div class="bg-white/80 rounded-xl p-2.5 border border-sakura/40">
+                                <div class="font-bold text-sakuraDark">年柱（ねんちゅう）｜第一印象・ルーツ</div>
+                                <p class="text-textLight mt-0.5">初対面の人が抱きやすい雰囲気や、育った環境・世代から受け継いだ空気感が出やすい場所です。</p>
+                            </div>
+                            <div class="bg-white/80 rounded-xl p-2.5 border border-sakura/40">
+                                <div class="font-bold text-textMain">月柱（げっちゅう）｜仕事スタイル・社会での顔</div>
+                                <p class="text-textLight mt-0.5">「どうやって成果を出すか」「人の中でどんな役割をしやすいか」が出やすい柱です。社会生活のクセを見るのに役立ちます。</p>
+                            </div>
+                            <div class="bg-white/95 rounded-xl p-2.5 border-2 border-sakuraDark/60">
+                                <div class="font-bold text-sakuraDark">日柱（にっちゅう）｜いちばん本質的な自分 ★最重要</div>
+                                <p class="text-textLight mt-0.5">四柱推命でいちばん重視される柱です。特に上の段（日干）は「大きな木」「太陽」「海」など、あなたそのもののタイプを表します。</p>
+                            </div>
+                            <div class="bg-white/80 rounded-xl p-2.5 border border-sakura/40">
+                                <div class="font-bold text-lavenderDark">時柱（じちゅう）｜隠れた本音・伸びしろ・晩年</div>
+                                <p class="text-textLight mt-0.5">緊張が解けたときの本音や、後から伸びてくる才能が出やすい柱です。生まれた時間がわからない場合は省略されることもあります。</p>
+                            </div>
+                        </div>
+
+                        <div class="rounded-xl bg-mint/30 border border-mintDark/40 p-3">
+                            <div class="font-bold text-mintDark mb-1">💡 アプリで見るときのコツ</div>
+                            <p class="text-textMain">
+                                まずは<strong>「日柱」</strong>で自分の核を確認し、次に<strong>「月柱」</strong>で仕事のやり方、余裕があれば<strong>「年柱・時柱」</strong>をタップして「人からどう見えているか」「休日にどんな顔になるか」を比べてみると面白いですよ。
+                            </p>
+                        </div>
+                    </div>
+                </details>
             </div>
 
-            <!-- 3. 五行バランスチャート -->
+            <!-- 五行バランス -->
             <div class="soft-card rounded-3xl p-5 sm:p-6">
-                <h3 class="text-base font-bold text-textMain flex items-center gap-1.5 mb-1">
-                    <span>🌈</span> 五行（ごぎょう）バランス
-                </h3>
-                <p class="text-[11px] text-textLight mb-4">
-                    世界をつくる5つの自然エネルギー（木・火・土・金・水）があなたの中にどれだけあるかを見てみよう！
-                </p>
-
-                <div id="gogyo-bars" class="space-y-3 mb-5">
-                    <!-- JSで動的生成 -->
-                </div>
-
-                <!-- 開運アドバイス -->
-                <div class="rounded-2xl bg-gradient-to-br from-mint/30 to-lavender/30 p-4 border border-white space-y-2.5">
-                    <div class="text-xs font-bold text-textMain flex items-center gap-1.5">
-                        <span>💡</span> あなたへの開運アドバイス
-                    </div>
+                <h3 class="text-base font-bold text-textMain mb-3">🌈 五行（ごぎょう）バランス</h3>
+                <div id="gogyo-bars" class="space-y-3 mb-4"></div>
+                <div class="rounded-2xl bg-gradient-to-br from-mint/30 to-lavender/30 p-4 border border-white space-y-2">
+                    <div class="text-xs font-bold text-textMain">💡 あなたへの開運アドバイス</div>
                     <p id="gogyo-advice" class="text-xs leading-relaxed text-textMain"></p>
                     <div class="flex flex-wrap items-center gap-2 pt-1">
                         <span class="text-[11px] font-bold text-textLight">ラッキーカラー：</span>
@@ -273,357 +271,313 @@
                 </div>
             </div>
 
-            <!-- 4. 恋愛・人間関係・仕事・今のヒント -->
+            <!-- 暮らしと恋のヒント（詳細版） -->
             <div class="soft-card rounded-3xl p-5 sm:p-6 space-y-3.5">
-                <h3 class="text-base font-bold text-textMain flex items-center gap-1.5">
-                    <span>💌</span> 暮らしと恋のヒント
-                </h3>
+                <h3 class="text-base font-bold text-textMain">💌 暮らしと恋のヒント（くわしく）</h3>
 
-                <div class="bg-sakura/20 rounded-2xl p-3.5 border border-sakura/50">
-                    <div class="text-xs font-bold text-sakuraDark mb-1">💕 恋愛・人間関係</div>
+                <div class="bg-sakura/20 rounded-2xl p-4 border border-sakura/50 space-y-2">
+                    <div class="text-xs font-bold text-sakuraDark">💕 恋愛・人間関係のクセと相性</div>
                     <p id="res-love" class="text-xs leading-relaxed text-textMain"></p>
+                    <div id="res-love-detail" class="text-[11px] leading-relaxed text-textLight bg-white/80 rounded-xl p-2.5 border border-sakura/30"></div>
                 </div>
 
-                <div class="bg-lavender/25 rounded-2xl p-3.5 border border-lavender/60">
-                    <div class="text-xs font-bold text-lavenderDark mb-1">💻 お仕事・才能の活かし方</div>
+                <div class="bg-lavender/25 rounded-2xl p-4 border border-lavender/60 space-y-2">
+                    <div class="text-xs font-bold text-lavenderDark">💻 お仕事・才能の活かし方</div>
                     <p id="res-work" class="text-xs leading-relaxed text-textMain"></p>
+                    <div id="res-work-detail" class="text-[11px] leading-relaxed text-textLight bg-white/80 rounded-xl p-2.5 border border-lavender/40"></div>
                 </div>
 
-                <div class="bg-peach/40 rounded-2xl p-3.5 border border-peach">
-                    <div class="text-xs font-bold text-[#D9825B] mb-1">🌟 今のあなたへのメッセージ</div>
+                <div class="bg-mint/25 rounded-2xl p-4 border border-mint/60 space-y-1.5">
+                    <div class="text-xs font-bold text-mintDark">🏡 毎日の暮らし・お部屋＆休日の整え方</div>
+                    <p id="res-home-tip" class="text-xs leading-relaxed text-textMain"></p>
+                </div>
+
+                <div class="bg-peach/40 rounded-2xl p-4 border border-peach space-y-2">
+                    <div class="text-xs font-bold text-[#D9825B]">🌟 今のあなたへのメッセージ</div>
                     <p id="res-fortune" class="text-xs leading-relaxed text-textMain"></p>
+                    <div id="res-fortune-detail" class="text-[11px] leading-relaxed text-textLight bg-white/80 rounded-xl p-2.5 border border-peach"></div>
                 </div>
             </div>
 
-            <!-- 5. LINEグループシェア＆もう一度ボタン -->
+            <!-- シェア＆再占い -->
             <div class="soft-card rounded-3xl p-5 text-center space-y-3">
-                <p class="text-xs font-bold text-textMain">
-                    お友だちや家族とも比べてみよう！<br>
-                    <span class="font-normal text-[11px] text-textLight">LINEグループに結果をシェアできます</span>
-                </p>
-
-                <button id="btn-line-share" type="button"
-                    class="w-full py-3.5 rounded-full btn-line font-bold text-sm flex items-center justify-center gap-2 transition">
-                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+                <button id="btn-line-share" type="button" class="w-full py-3.5 rounded-full btn-line font-bold text-sm">
                     結果をLINEでシェアする
                 </button>
-
-                <button id="btn-copy" type="button"
-                    class="w-full py-3 rounded-full bg-white border border-sakuraDark text-textMain font-bold text-sm hover:bg-sakura/20 active:scale-[0.98] transition flex items-center justify-center gap-2">
-                    <span>📋</span> 結果のテキストをコピーする
+                <button id="btn-copy" type="button" class="w-full py-3 rounded-full bg-white border border-sakuraDark text-textMain font-bold text-sm">
+                    📋 結果のテキストをコピーする
                 </button>
-
-                <div class="pt-2">
-                    <button id="btn-retry" type="button"
-                        class="text-xs font-bold text-lavenderDark underline underline-offset-4 hover:text-textMain py-2 px-4 transition">
-                        🔄 もう一度占う（別の人を占う）
-                    </button>
-                </div>
+                <button id="btn-retry" type="button" class="text-xs font-bold text-lavenderDark underline underline-offset-4 py-2 px-4">
+                    🔄 もう一度占う（別の人を占う）
+                </button>
             </div>
         </section>
-
     </main>
 
-    <!-- トースト通知 -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-textMain/90 text-white text-xs font-bold px-5 py-3 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300 z-50 whitespace-nowrap">
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-textMain/90 text-white text-xs font-bold px-5 py-3 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300 z-50">
         コピーしました！
     </div>
 
     <script>
-        // ==========================================
-        // 1. 四柱推命の基礎データ定義
-        // ==========================================
         const STEMS = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
         const BRANCHES = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
-
-        const STEM_GOGYO = {
-            '甲': '木', '乙': '木',
-            '丙': '火', '丁': '火',
-            '戊': '土', '己': '土',
-            '庚': '金', '辛': '金',
-            '壬': '水', '癸': '水'
-        };
-
-        const BRANCH_GOGYO = {
-            '寅': '木', '卯': '木',
-            '巳': '火', '午': '火',
-            '辰': '土', '未': '土', '戌': '土', '丑': '土',
-            '申': '金', '酉': '金',
-            '亥': '水', '子': '水'
-        };
-
-        const BRANCH_SHORT = {
-            '子': '🐭ねずみ', '丑': '🐮うし', '寅': '🐯とら', '卯': '🐰うさぎ',
-            '辰': '🐲たつ', '巳': '🐍へび', '午': '🐴うま', '未': '🐑ひつじ',
-            '申': '🐵さる', '酉': '🐔とり', '戌': '🐶いぬ', '亥': '🐗いのしし'
-        };
+        const STEM_GOGYO = { '甲':'木','乙':'木','丙':'火','丁':'火','戊':'土','己':'土','庚':'金','辛':'金','壬':'水','癸':'水' };
+        const BRANCH_GOGYO = { '寅':'木','卯':'木','巳':'火','午':'火','辰':'土','未':'土','戌':'土','丑':'土','申':'金','酉':'金','亥':'水','子':'水' };
+        const BRANCH_SHORT = { '子':'🐭ねずみ','丑':'🐮うし','寅':'🐯とら','卯':'🐰うさぎ','辰':'🐲たつ','巳':'🐍へび','午':'🐴うま','未':'🐑ひつじ','申':'🐵さる','酉':'🐔とり','戌':'🐶いぬ','亥':'🐗いのしし' };
 
         const DAY_MASTER_INFO = {
             '甲': {
-                name: '大きな木', reading: 'きのえ', emoji: '🌳', bg: '#E3F5EC', subColor: '#52A87A',
-                catchcopy: 'まっすぐ空へ伸びる、頼れるリーダー',
-                desc: '大地にしっかりと根を張り、太陽に向かってぐんぐん伸びる「大樹」のタイプ。裏表がなくまっすぐな性格で、自然と周りから頼られる存在です。向上心が強く、自分の信じた道をコツコツ歩むことができます。',
-                strength: '責任感があり誠実。一度決めたことを最後までやり抜く力と、人を安心させる包容力があります。',
-                caution: '「こうあるべき！」と頑固になりやすい面も。時には風に揺れる枝のように、柔軟に受け流す余裕を持ってみてね。',
-                love: '一途でとても誠実。相手を大切に守り抜くタイプです。少し不器用なところも魅力になります。',
-                work: '教育、マネジメント、企画など、長く育てていくお仕事や人の先頭に立つ役割で大活躍！',
-                fortune: '焦らずに「根っこを育てる時間」を大切にすると、春が来たように大きな成果が花開きます。'
+                name:'大きな木', reading:'きのえ', emoji:'🌳', bg:'#E3F5EC', subColor:'#52A87A',
+                catchcopy:'まっすぐ空へ伸びる、頼れるリーダー', trait:'芯が通った一本気', workRole:'企画・育成・旗振り', rest:'緑の多い公園で散歩',
+                desc:'大地にしっかり根を張り、前へ進む大樹タイプ。', strength:'誠実で責任感が強い。', caution:'頑固になりすぎないよう柔軟さも意識。',
+                love:'一途で守るタイプ。',
+                loveDetail:'駆け引きよりも誠実な言葉や行動で信頼を積み重ねます。相性がいいのは「草花（乙）」「雨（癸）」のように寄り添ってくれる相手。言葉にしない本音は、少しだけ素直に伝えると距離が縮まります。',
+                work:'教育・企画・リーダー役。',
+                workDetail:'ゼロから骨組みを作る仕事や、後輩の成長を見守る立場で力を発揮します。細かい作業を一人で抱え込みすぎず、段取りを共有すると評価が安定します。',
+                homeTip:'観葉植物や木のトレーなど、自然素材をひとつ置くと気持ちが落ち着きます。',
+                fortune:'焦らず土台を育てる時期。',
+                fortuneDetail:'今は派手な勝負より、日々のルーティンや学びを丁寧に続けるほど後々の伸びしろが大きくなります。'
             },
             '乙': {
-                name: '可憐な草花', reading: 'きのと', emoji: '🌷', bg: '#FFE8F0', subColor: '#E07A9F',
-                catchcopy: 'しなやかに咲く、愛され上手の調和家',
-                desc: 'どんな環境でも根を張り、可愛い花を咲かせる「草花」や「つる草」のタイプ。柔らかく親しみやすい雰囲気で、人の輪を大切にする癒し系です。実は芯がとても強く、逆境にも負けないタフさを秘めています。',
-                strength: '協調性と気配りが抜群！周りの空気を読んで自然に場を和ませる天才です。',
-                caution: '周りに合わせすぎて「本当はどうしたいか」を見失いがち。たまには自分のワガママも許してあげてね。',
-                love: '甘え上手で相手に寄り添えるタイプ。穏やかで優しいパートナーと相性バッチリです。',
-                work: 'デザイン、接客、サポート役、チームワークを活かすお仕事であなたの良さが光ります。',
-                fortune: '嬉しいご縁やチャンスが風に乗ってやってきそう。直感で「いいな」と思った方に進んでみて。'
+                name:'可憐な草花', reading:'きのと', emoji:'🌷', bg:'#FFE8F0', subColor:'#E07A9F',
+                catchcopy:'しなやかに咲く、愛され上手の調和家', trait:'空気を読む気配り上手', workRole:'調整・広報・デザイン', rest:'花や雑貨で気分転換',
+                desc:'周囲と調和しながら花を咲かせる草花タイプ。', strength:'気配りと協調性が抜群。', caution:'無理して合わせすぎないこと。',
+                love:'寄り添い型の優しい恋。',
+                loveDetail:'相手の機嫌や変化を察するのが得意で、一緒にいると安心感を与えます。「大きな木（甲）」や「海（壬）」の包容力と好相性。我慢が溜まる前に小さな希望を共有すると長続きします。',
+                work:'デザイン・接客・サポート。',
+                workDetail:'人と人の間をつなぐ調整役や、見た目の心地よさ・言葉選びを磨く仕事で輝きます。意見を伝えるときは「私はこう思う」と主語を小さくすると通りやすいです。',
+                homeTip:'季節の花や香りのよいハンドクリームなど、五感が喜ぶアイテムを身近に。',
+                fortune:'直感で動くほどご縁が広がる。',
+                fortuneDetail:'「ちょっと気になる」という小さな感覚を大切にすると、思いがけない応援や楽しい誘いにつながります。'
             },
             '丙': {
-                name: '明るい太陽', reading: 'ひのえ', emoji: '☀️', bg: '#FFF0DB', subColor: '#E89242',
-                catchcopy: '周りをパッと照らす、ポジティブなムードメーカー',
-                desc: '空の上からみんなを平等に温める「太陽」のタイプ。そこにいるだけで場が明るくなるような、抜群の存在感とエネルギーを持っています。素直で感情表現が豊かなので、多くの人に愛されます。',
-                strength: 'とにかく前向きで行動力バツグン！落ち込んでいる人を元気にする天性のパワーがあります。',
-                caution: '熱しやすく冷めやすい一面や、思っていることが顔に出やすいところも。大事な決断は一呼吸おいてからが◎。',
-                love: '好きになったら真っ直ぐアプローチ！一緒にいて楽しく、笑い合える恋が一番輝きます。',
-                work: '広報、エンタメ、営業、フリーランスなど、自分らしさを発信できる場所がぴったり。',
-                fortune: 'あなたの笑顔が最大の開運スイッチ。好きなことに思い切りエネルギーを注いでみてね！'
+                name:'明るい太陽', reading:'ひのえ', emoji:'☀️', bg:'#FFF0DB', subColor:'#E89242',
+                catchcopy:'周りをパッと照らすムードメーカー', trait:'場を明るくする発信力', workRole:'営業・司会・プロデュース', rest:'日向ぼっこや運動',
+                desc:'明るく存在感たっぷりの太陽タイプ。', strength:'前向きで行動力がある。', caution:'熱しやすく冷めやすい点に注意。',
+                love:'素直で楽しい恋が似合う。',
+                loveDetail:'隠し事が少なく、一緒に笑える時間を何より大切にします。「大地（己）」や「雨（癸）」のように受け止め上手な相手と好相性。相手のペースを聞く余裕を持つとさらに魅力が増します。',
+                work:'広報・発信・エンタメ。',
+                workDetail:'情報発信や企画の立ち上げ、場を盛り上げる役割に強みがあります。飽きっぽさを防ぐため、小さなマイルストーンをいくつも作っておくと完走しやすくなります。',
+                homeTip:'朝はカーテンを開けて光を浴び、夜は照明を少し落とすメリハリがおすすめ。',
+                fortune:'笑顔が最大の開運スイッチ。',
+                fortuneDetail:'迷ったら「自分が一番ワクワクする方」を選ぶと流れが整います。無理に完璧を目指さなくて大丈夫です。'
             },
             '丁': {
-                name: 'ろうそくの灯火', reading: 'ひのと', emoji: '🕯️', bg: '#FDE8E8', subColor: '#D96B78',
-                catchcopy: '静かに心に寄り添う、ロマンチックな感性派',
-                desc: '暗闇を優しく照らす「キャンドル」や「お月さま」のタイプ。繊細で鋭い感性を持ち、相手の気持ちを細やかに察することができます。一見おっとりして見えても、胸の中には熱い情熱を秘めています。',
-                strength: '観察力が鋭く、芸術的・直感的なセンスがピカイチ。困っている人にそっと寄り添える優しさがあります。',
-                caution: '考えすぎて一人でモヤモヤを溜め込みやすい傾向が。信頼できる人に話すとスッと軽くなりますよ。',
-                love: 'ムードや心のつながりを大切にするタイプ。じっくり愛を育む大人の恋が似合います。',
-                work: 'クリエイティブ系、カウンセリング、研究、美容など、専門性や感性を活かす仕事が◎。',
-                fortune: '自分の「好き」を深く突き詰めることで、心が満たされて新しい道がひらけていきます。'
+                name:'ろうそくの灯火', reading:'ひのと', emoji:'🕯️', bg:'#FDE8E8', subColor:'#D96B78',
+                catchcopy:'静かに心に寄り添う感性派', trait:'繊細な洞察と美意識', workRole:'編集・研究・創作', rest:'照明を落として音楽',
+                desc:'繊細な感性と熱い芯を持つ灯火タイプ。', strength:'観察力と表現力が豊か。', caution:'抱え込まず誰かに話して。',
+                love:'深い信頼を育む恋。',
+                loveDetail:'表面的な盛り上がりより、静かに心を重ねる時間を好みます。「木（甲・乙）」や「金（庚・辛）」と惹かれやすい傾向。不安を脳内で膨らませる前に、短いメモに書き出すと整理できます。',
+                work:'創作・分析・美容。',
+                workDetail:'文章・デザイン・リサーチなど、細部の違和感に気づける力が武器になります。大人数の会議より、少人数や集中できる環境で本領を発揮します。',
+                homeTip:'間接照明やキャンドル風のライトで、一日の終わりに「オフの合図」を作りましょう。',
+                fortune:'好きを突き詰めると道が開ける。',
+                fortuneDetail:'誰かの基準ではなく、自分の美意識にかなう選択をひとつ増やすことで、静かな自信が育ちます。'
             },
             '戊': {
-                name: 'どっしりした山', reading: 'つちのえ', emoji: '⛰️', bg: '#F5EDE1', subColor: '#A68358',
-                catchcopy: '揺るがない安心感を持つ、おおらかな存在',
-                desc: 'そこにどっしりと構え、たくさんの人や生き物を受け止める「大きな山」のタイプ。少々のことでは動じない安定感と包容力があり、自然と周りに人が集まってきます。誠実で信頼の厚い人です。',
-                strength: 'どんと構えた安心感と、物事をじっくり積み上げる継続力。約束を大切にする誠実さがあります。',
-                caution: '腰が少し重く、新しい変化に慎重になりすぎることが。まずは小さな一歩だけ試してみると世界が広がります。',
-                love: '安定と信頼を重視。お互いを尊敬し合える、落ち着いた安心感のある関係を築けます。',
-                work: '不動産、金融、管理職、地域に根ざしたお仕事など、土台を支える役割で力を発揮します。',
-                fortune: 'これまでコツコツ続けてきたことが実を結ぶタイミング。自分へのご褒美も忘れずに。'
+                name:'どっしりした山', reading:'つちのえ', emoji:'⛰️', bg:'#F5EDE1', subColor:'#A68358',
+                catchcopy:'揺るがない安心感を持つ存在', trait:'動じない包容力', workRole:'管理・不動産・相談役', rest:'眺めの良い場所で深呼吸',
+                desc:'頼りがいのある大きな山タイプ。', strength:'安定感と継続力。', caution:'変化に慎重になりすぎないこと。',
+                love:'落ち着いて守る関係。',
+                loveDetail:'派手な演出よりも、約束を守る姿勢や生活の安定感で愛を示します。「太陽（丙）」や「草花（乙）」と穏やかな関係を築きやすいです。感謝を言葉にすると温かさが倍増します。',
+                work:'管理・土台づくり。',
+                workDetail:'長期計画の設計、ルール整備、相談役など「ブレない軸」が求められる場面で頼られます。新しいツールややり方は、まずお試し期間を設けると取り入れやすいです。',
+                homeTip:'床やテーブルの上をスッキリさせ、視界に余白を作ると心が軽くなります。',
+                fortune:'積み重ねが実を結ぶとき。',
+                fortuneDetail:'すぐ結果が見えなくても、これまで守ってきた習慣が確かな信用になっています。今は歩幅を崩さず進みましょう。'
             },
             '己': {
-                name: '豊かな大地', reading: 'つちのと', emoji: '🌾', bg: '#FAF3DC', subColor: '#B89B4D',
-                catchcopy: '誰かの夢を育む、優しさと知識の宝庫',
-                desc: '草花や作物を優しく育てる「田畑・ガーデンの土」のタイプ。多才で好奇心が旺盛、吸収力バツグンです。面倒見がとても良く、人の良いところを見つけて伸ばしてあげるのが得意な愛されキャラです。',
-                strength: '親しみやすく柔軟な対応力。たくさんの知識や経験を組み合わせて、実用的で素敵なアイデアを生み出せます。',
-                caution: 'あれもこれもと手を広げたり、つい心配しすぎたりしがち。「今日はこれだけ」と絞るとラクになります。',
-                love: '家庭的で思いやりいっぱい。相手の世話を焼くのが好きで、温かい空間を作れます。',
-                work: '教育、医療・福祉、事務、グルメ・ライフスタイル関連など、人の暮らしを豊かにする仕事がぴったり。',
-                fortune: '身の回りを整えたり、美味しいものを食べたりすると運気アップ！インプットに最適な時期です。'
+                name:'豊かな大地', reading:'つちのと', emoji:'🌾', bg:'#FAF3DC', subColor:'#B89B4D',
+                catchcopy:'誰かの夢を育む実務家', trait:'育てる力と実務力', workRole:'教育・事務・サポート', rest:'おいしい定食と睡眠',
+                desc:'多才で面倒見の良い大地タイプ。', strength:'柔軟な対応力と吸収力。', caution:'抱え込みすぎたら絞ってOK。',
+                love:'家庭的で温かい恋。',
+                loveDetail:'日常のケアや気遣いが自然にでき、一緒に暮らすイメージが湧きやすいタイプ。「太陽（丙）」や「海（壬）」とバランスが取りやすいです。自分の休息も予定に入れておくと◎。',
+                work:'事務・医療・教育。',
+                workDetail:'複数の情報を整理して形にする力や、相手の課題に合わせてサポートする力が抜群です。「頼まれごとを全部引き受けない」ルールを作ると余裕が生まれます。',
+                homeTip:'お気に入りの食器や温かいスープなど、食卓まわりの満足度を上げると整います。',
+                fortune:'暮らしを整えると運気UP。',
+                fortuneDetail:'生活リズムが整うほど判断力も冴えてきます。今日は「やらないこと」をひとつ決めるのもおすすめです。'
             },
             '庚': {
-                name: '鋭い鋼・鉱石', reading: 'かのえ', emoji: '⚔️', bg: '#EAEFF5', subColor: '#6B7E96',
-                catchcopy: 'まっすぐ未来を切り開く、潔いアクション派',
-                desc: 'まだ磨かれる前の「鉱石」や、シャープに輝く「鋼・刀」のタイプ。決断力とスピード感があり、白黒はっきりしたサバサバした性格が魅力です。困難があるほど燃えて、経験を重ねるごとにカッコよく磨かれていきます。',
-                strength: '抜群の行動力と正義感！迷っている時にズバッと道を示せる頼もしさがあります。',
-                caution: 'ストレートすぎる言葉で相手を驚かせちゃうことも。最後に「ありがとう」「大丈夫？」を添えるとさらに愛されます。',
-                love: 'サバサバした飾らない関係が心地いいタイプ。尊敬できる相手と刺激し合える恋が◎。',
-                work: 'IT、スポーツ、法務、プロジェクト推進など、スピードと決断力が求められる現場で輝きます。',
-                fortune: '思い切ってチャレンジするほど、あなたの魅力がピカピカに磨かれます。変化を楽しんで！'
+                name:'鋭い鋼・鉱石', reading:'かのえ', emoji:'⚔️', bg:'#EAEFF5', subColor:'#6B7E96',
+                catchcopy:'まっすぐ未来を切り開く行動派', trait:'決断とスピード感', workRole:'推進・交渉・専門職', rest:'サウナや運動で発散',
+                desc:'サバサバした決断力のある鋼タイプ。', strength:'行動力と正義感。', caution:'言葉は少しやわらかめに。',
+                love:'対等でさっぱりした関係。',
+                loveDetail:'依存しすぎず、お互いの自立を尊重できる関係を好みます。「雨（癸）」や「大地（己）」がクールダウンを助けてくれます。結論の前に「気持ちはわかるよ」と一言添えると◎。',
+                work:'推進・交渉・専門職。',
+                workDetail:'課題の切り分けや交渉、スピード重視の判断で圧倒的な推進力を出します。成果が出たら、意識して仲間へのねぎらいを共有するとさらに味方が増えます。',
+                homeTip:'体を動かして汗をかいたあとのシャワーや、シンプルなインテリアがリセットに効きます。',
+                fortune:'挑戦するほど魅力が磨かれる。',
+                fortuneDetail:'迷いを抱えたまま待つより、小さく試して修正する方が今のあなたには合っています。'
             },
             '辛': {
-                name: '輝く宝石', reading: 'かのと', emoji: '💎', bg: '#F2ECFA', subColor: '#8F73B5',
-                catchcopy: '繊細な美意識を秘めた、気品あふれるキラキラさん',
-                desc: '美しく磨き上げられた「宝石」や「アクセサリー」のタイプ。自分なりのこだわりや高い美意識を持っており、自然と品のある雰囲気をまとっています。努力家で、見えないところでコツコツ自分を磨く頑張り屋さんです。',
-                strength: '洗練されたセンスと鋭い直感。小さな変化や本物の価値を見抜く目を持っています。',
-                caution: '理想が高い分、自分にも人にも厳しくなりがち。たまには「まあいっか」と緩める時間も大切にね。',
-                love: '自分を大切にしてくれる誠実な人に惹かれます。ロマンチックで美しい思い出を共有できる恋が◎。',
-                work: '美容、ファッション、アート、企画、編集など、美しさやクオリティを追求するお仕事にぴったり。',
-                fortune: '自分を丁寧にケアすることでオーラがさらにアップ！お気に入りの小物を身につけてみて。'
+                name:'輝く宝石', reading:'かのと', emoji:'💎', bg:'#F2ECFA', subColor:'#8F73B5',
+                catchcopy:'気品あふれるこだわり派', trait:'研ぎ澄まされた美意識', workRole:'品質管理・美容・審美', rest:'お気に入りの香りと入浴',
+                desc:'美意識と芯の強さを持つ宝石タイプ。', strength:'本物を見抜く目。', caution:'「まあいっか」も大切に。',
+                love:'誠実さを大切にする恋。',
+                loveDetail:'言葉の端々や礼儀正しさに惹かれ、丁寧に向き合ってくれる人を求めます。「水（壬・癸）」や「土（戊）」と落ち着いた相性。完璧主義を少し緩めると甘えやすくなります。',
+                work:'美容・編集・審美。',
+                workDetail:'クオリティの仕上げ、ブランド感の統一、言語化の精度など「最後のひと磨き」で差をつけます。自分の基準を言語化して共有すると周囲も動きやすくなります。',
+                homeTip:'お気に入りのマグやタオルなど、触れるたびに気分が上がるものを厳選してみて。',
+                fortune:'自分ケアでオーラが上昇。',
+                fortuneDetail:'外側の評価を追うより、自分が誇れる小さな基準を守ることで次のステージへ進めます。'
             },
             '壬': {
-                name: '大きな海', reading: 'みずのえ', emoji: '🌊', bg: '#E1F2FA', subColor: '#4A96BD',
-                catchcopy: '自由自在に夢を運ぶ、スケール大きなアイデアマン',
-                desc: '広く深く、どこまでも続く「海」や「大きな川」のタイプ。枠にとらわれない自由な発想と、どんな人も受け入れる大きな器を持っています。変化を恐れず、新しい世界へどんどん飛び出していける冒険家です。',
-                strength: '圧倒的な包容力と発想力！ピンチの時でも流れを変えて乗り切るしなやかさがあります。',
-                caution: '気分が変わりやすく、束縛されるとエネルギーが枯れちゃいます。自分だけの自由な時間を確保してね。',
-                love: 'お互いの自由を尊重できる、風通しの良い関係がベスト。一緒に旅をするような恋が似合います。',
-                work: '旅行、貿易、メディア、SNS、グローバル系など、動きや変化のあるお仕事で大成功の予感。',
-                fortune: '新しい場所へお出かけしたり、いつもと違うルートを通ったりすると、素敵なひらめきが降ってきます。'
+                name:'大きな海', reading:'みずのえ', emoji:'🌊', bg:'#E1F2FA', subColor:'#4A96BD',
+                catchcopy:'自由自在なアイデアマン', trait:'スケールの大きい発想', workRole:'新規事業・旅・メディア', rest:'水辺や遠出でリセット',
+                desc:'大きく柔軟な海タイプ。', strength:'包容力と発想力。', caution:'縛られすぎない工夫を。',
+                love:'自由を尊重し合う恋。',
+                loveDetail:'マンネリを嫌い、新しい体験を共有できる相手に心惹かれます。「草花（乙）」や「太陽（丙）」と刺激し合える相性。連絡頻度や距離感のルールを最初にすり合わせると安心です。',
+                work:'新規・旅・メディア。',
+                workDetail:'枠にとらわれない発想や、状況に合わせてやり方を変える柔軟性が強みです。日常のルーティンは仕組み化しておくと、創造力にエネルギーを回せます。',
+                homeTip:'海や川の写真・青系のファブリック、週末のちょっとした遠出が気の流れを良くします。',
+                fortune:'お出かけでひらめきが来る。',
+                fortuneDetail:'考え込んで止まったときは、場所を変えるのが一番の近道。新しい景色が次のヒントをくれます。'
             },
             '癸': {
-                name: '恵みの雨', reading: 'みずのと', emoji: '💧', bg: '#E6F5F8', subColor: '#4CA3B3',
-                catchcopy: 'そっと心を潤す、知性と癒しの天使タイプ',
-                desc: '草木に優しく降り注ぐ「雨」や「朝露」「しずく」のタイプ。知的で落ち着いていて、周りの状況をよく見ています。控えめで穏やかな印象ですが、コツコツと知識や信頼を積み重ねて、最後は大きな海へとたどり着く底力があります。',
-                strength: '深い愛情と奉仕の精神、そして高い学習能力。相手が求めることを自然と感じ取ってサポートできます。',
-                caution: '周りの空気を吸い込みすぎて疲れやすいことも。一人の静かな時間や、お風呂・睡眠を大切にしてね。',
-                love: '相手を深く理解しようとする献身的なタイプ。穏やかに安心できる相手となら長く幸せが続きます。',
-                work: '研究、執筆、教育、医療、ヒーリング、データ分析など、静かな集中力を活かせるお仕事が◎。',
-                fortune: '心に「潤い」を与えることが開運のカギ。好きな音楽や香り、お茶の時間で自分を甘やかしてあげて。'
+                name:'恵みの雨', reading:'みずのと', emoji:'💧', bg:'#E6F5F8', subColor:'#4CA3B3',
+                catchcopy:'そっと心を潤す癒やし系', trait:'静かに染みる共感力', workRole:'分析・医療・カウンセリング', rest:'ひとり時間とお茶',
+                desc:'知的で優しい雨タイプ。', strength:'共感力と学習力。', caution:'疲れを溜める前に休養を。',
+                love:'穏やかに寄り添う恋。',
+                loveDetail:'相手の小さな変化に気づき、そっと支える優しさがあります。「木（甲・乙）」や「金（庚・辛）」と心地よい関係に。自分の本音を後回しにしすぎないのがポイントです。',
+                work:'研究・分析・支援。',
+                workDetail:'地道な調査、データ整理、丁寧なカウンセリングなど、誠実さが信頼につながる仕事に適性があります。静かに集中できる時間帯を確保すると成果が出やすいです。',
+                homeTip:'ハーブティーや白湯、加湿など「潤い」を意識した空間づくりが心身を癒やします。',
+                fortune:'静かな時間が心を整える。',
+                fortuneDetail:'人の期待に応え続けるよりも、自分の心がホッとする時間を守ることが開運につながります。'
             }
         };
 
         const GOGYO_META = {
-            '木': { icon: '🌿', color: '#7DCEA0', label: '木（成長・優しさ）', lucky: 'パステルグリーン・若草色', advice: '新しい学びや観葉植物・お散歩がエネルギー補給に◎。' },
-            '火': { icon: '🔥', color: '#F79992', label: '火（情熱・明るさ）', lucky: 'コーラルピンク・オレンジ', advice: '笑顔で人と話す時間や、キャンドル・朝日を浴びると運気UP。' },
-            '土': { icon: '🪨', color: '#E0C080', label: '土（安心・安定感）', lucky: 'クリーム・ベージュ・イエロー', advice: '美味しいご飯と十分な睡眠で「心の土台」を整えてみて。' },
-            '金': { icon: '✨', color: '#B5B8C9', label: '金（決断・美意識）', lucky: 'ホワイト・シルバー・ゴールド', advice: 'お部屋の片付けやお気に入りのアクセサリーで気分がスッキリ。' },
-            '水': { icon: '💧', color: '#85C1E9', label: '水（知性・柔軟さ）', lucky: 'アイスブルー・ラベンダー', advice: 'お風呂にゆっくり浸かる・日記を書くなど、静かな時間が吉。' }
+            '木': { icon:'🌿', color:'#7DCEA0', label:'木（成長・優しさ）', lucky:'パステルグリーン', advice:'散歩や観葉植物でリフレッシュを。' },
+            '火': { icon:'🔥', color:'#F79992', label:'火（情熱・明るさ）', lucky:'コーラルピンク', advice:'笑顔で話す時間や朝日を浴びて。' },
+            '土': { icon:'🪨', color:'#E0C080', label:'土（安心・安定感）', lucky:'クリーム・ベージュ', advice:'食事と睡眠で土台を整えて。' },
+            '金': { icon:'✨', color:'#B5B8C9', label:'金（決断・美意識）', lucky:'ホワイト・シルバー', advice:'片付けや小物で気分転換を。' },
+            '水': { icon:'💧', color:'#85C1E9', label:'水（知性・柔軟さ）', lucky:'アイスブルー', advice:'入浴や日記で心を潤して。' }
         };
 
-        // ==========================================
-        // 2. フォーム初期化（生年月日プルダウン）
-        // ==========================================
         const yearSelect = document.getElementById('birth-year');
         const monthSelect = document.getElementById('birth-month');
         const daySelect = document.getElementById('birth-day');
 
-        const currentYear = new Date().getFullYear();
-        for (let y = currentYear; y >= 1940; y--) {
-            const opt = document.createElement('option');
-            opt.value = y;
-            opt.textContent = `${y}年`;
-            if (y === 1995) opt.selected = true;
-            yearSelect.appendChild(opt);
-        }
-        for (let m = 1; m <= 12; m++) {
-            const opt = document.createElement('option');
-            opt.value = m;
-            opt.textContent = `${m}月`;
-            monthSelect.appendChild(opt);
-        }
-        function updateDays() {
-            const y = parseInt(yearSelect.value, 10);
-            const m = parseInt(monthSelect.value, 10);
-            const daysInMonth = new Date(y, m, 0).getDate();
-            const currentVal = parseInt(daySelect.value, 10) || 1;
-            daySelect.innerHTML = '';
-            for (let d = 1; d <= daysInMonth; d++) {
+        function initDateSelects() {
+            const nowYear = new Date().getFullYear();
+            yearSelect.innerHTML = '';
+            for (let y = nowYear; y >= 1940; y--) {
                 const opt = document.createElement('option');
-                opt.value = d;
+                opt.value = String(y);
+                opt.textContent = `${y}年`;
+                if (y === 1995) opt.selected = true;
+                yearSelect.appendChild(opt);
+            }
+
+            monthSelect.innerHTML = '';
+            for (let m = 1; m <= 12; m++) {
+                const opt = document.createElement('option');
+                opt.value = String(m);
+                opt.textContent = `${m}月`;
+                if (m === 5) opt.selected = true;
+                monthSelect.appendChild(opt);
+            }
+
+            updateDays(15);
+        }
+
+        function updateDays(preferredDay) {
+            const y = parseInt(yearSelect.value, 10) || 1995;
+            const m = parseInt(monthSelect.value, 10) || 1;
+            const maxDay = new Date(y, m, 0).getDate();
+            const targetDay = Math.min(preferredDay || parseInt(daySelect.value, 10) || 1, maxDay);
+
+            daySelect.innerHTML = '';
+            for (let d = 1; d <= maxDay; d++) {
+                const opt = document.createElement('option');
+                opt.value = String(d);
                 opt.textContent = `${d}日`;
-                if (d === Math.min(currentVal, daysInMonth)) opt.selected = true;
+                if (d === targetDay) opt.selected = true;
                 daySelect.appendChild(opt);
             }
         }
-        yearSelect.addEventListener('change', updateDays);
-        monthSelect.addEventListener('change', updateDays);
-        updateDays();
 
-        // ==========================================
-        // 3. 四柱推命の計算ロジック（節入り近似）
-        // ==========================================
-        const SETSUIRI_DAYS = {
-            1: 6, 2: 4, 3: 6, 4: 5, 5: 6, 6: 6,
-            7: 7, 8: 8, 9: 8, 10: 8, 11: 7, 12: 7
-        };
+        yearSelect.addEventListener('change', () => updateDays());
+        monthSelect.addEventListener('change', () => updateDays());
+        initDateSelects();
 
-        function getJulianDayNumber(year, month, day) {
-            const a = Math.floor((14 - month) / 12);
-            const y = year + 4800 - a;
-            const m = month + 12 * a - 3;
-            return day + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045;
+        const SETSUIRI_DAYS = { 1:6, 2:4, 3:6, 4:5, 5:6, 6:6, 7:7, 8:8, 9:8, 10:8, 11:7, 12:7 };
+        function getJDN(y, m, d) {
+            const a = Math.floor((14 - m) / 12);
+            const yy = y + 4800 - a;
+            const mm = m + 12 * a - 3;
+            return d + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
         }
 
         function calculateShichu(year, month, day, hourVal) {
             let sYear = year;
-            if (month < 2 || (month === 2 && day < SETSUIRI_DAYS[2])) {
-                sYear = year - 1;
-            }
-            const yearIdx = (sYear - 4) % 60;
-            const yearStemIdx = (yearIdx % 10 + 10) % 10;
-            const yearBranchIdx = (yearIdx % 12 + 12) % 12;
+            if (month < 2 || (month === 2 && day < SETSUIRI_DAYS[2])) sYear = year - 1;
+            const yearStemIdx = (((sYear - 4) % 10) + 10) % 10;
+            const yearBranchIdx = (((sYear - 4) % 12) + 12) % 12;
 
             let sMonth = month;
-            if (day < SETSUIRI_DAYS[month]) {
-                sMonth = month - 1;
-                if (sMonth === 0) sMonth = 12;
-            }
+            if (day < SETSUIRI_DAYS[month]) sMonth = month === 1 ? 12 : month - 1;
             const monthOffset = (sMonth + 10) % 12;
             const monthBranchIdx = (monthOffset + 2) % 12;
-            const firstMonthStemIdx = ((yearStemIdx % 5) * 2 + 2) % 10;
-            const monthStemIdx = (firstMonthStemIdx + monthOffset) % 10;
+            const monthStemIdx = (((yearStemIdx % 5) * 2 + 2 + monthOffset) % 10 + 10) % 10;
 
-            const jdn = getJulianDayNumber(year, month, day);
-            const baseJdn = getJulianDayNumber(2000, 1, 7);
-            const dayDiff = jdn - baseJdn;
+            const dayDiff = getJDN(year, month, day) - getJDN(2000, 1, 7);
             const dayStemIdx = ((dayDiff % 10) + 10) % 10;
             const dayBranchIdx = ((dayDiff % 12) + 12) % 12;
 
             let hourPillar = null;
             if (hourVal !== 'unknown') {
                 const h = parseInt(hourVal, 10);
-                const hourBranchIdx = Math.floor(((h + 1) % 24) / 2);
-                const firstHourStemIdx = ((dayStemIdx % 5) * 2) % 10;
-                const hourStemIdx = (firstHourStemIdx + hourBranchIdx) % 10;
-                hourPillar = {
-                    stem: STEMS[hourStemIdx],
-                    branch: BRANCHES[hourBranchIdx]
-                };
+                const hb = Math.floor(((h + 1) % 24) / 2);
+                const hs = (((dayStemIdx % 5) * 2 + hb) % 10 + 10) % 10;
+                hourPillar = { stem: STEMS[hs], branch: BRANCHES[hb] };
             }
 
-            const result = {
+            const pillars = {
                 year: { stem: STEMS[yearStemIdx], branch: BRANCHES[yearBranchIdx] },
                 month: { stem: STEMS[monthStemIdx], branch: BRANCHES[monthBranchIdx] },
                 day: { stem: STEMS[dayStemIdx], branch: BRANCHES[dayBranchIdx] },
                 hour: hourPillar
             };
-
-            const counts = { '木': 0, '火': 0, '土': 0, '金': 0, '水': 0 };
-            const pillars = [result.year, result.month, result.day];
-            if (result.hour) pillars.push(result.hour);
-
-            pillars.forEach(p => {
-                counts[STEM_GOGYO[p.stem]] += 1;
-                counts[BRANCH_GOGYO[p.branch]] += 1;
-            });
-
-            return { pillars: result, counts, total: pillars.length * 2 };
+            const counts = { '木':0,'火':0,'土':0,'金':0,'水':0 };
+            const list = [pillars.year, pillars.month, pillars.day].concat(hourPillar ? [hourPillar] : []);
+            list.forEach(p => { counts[STEM_GOGYO[p.stem]]++; counts[BRANCH_GOGYO[p.branch]]++; });
+            return { pillars, counts, total: list.length * 2 };
         }
 
-        // ==========================================
-        // 4. 結果表示・開運アドバイス・シェア処理
-        // ==========================================
+        let currentDetailPillars = [];
         let lastShareText = '';
 
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            toast.textContent = message;
-            toast.classList.remove('opacity-0', 'translate-y-2');
-            toast.classList.add('opacity-100', 'translate-y-0');
-            clearTimeout(showToast._timer);
-            showToast._timer = setTimeout(() => {
-                toast.classList.remove('opacity-100', 'translate-y-0');
-                toast.classList.add('opacity-0', 'translate-y-2');
-            }, 2200);
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.remove('opacity-0');
+            t.classList.add('opacity-100');
+            setTimeout(() => { t.classList.remove('opacity-100'); t.classList.add('opacity-0'); }, 2200);
         }
 
-        function buildPillarCard(label, role, pillar, isMain = false) {
-            if (!pillar) {
-                return `
-                    <div class="rounded-2xl p-3 bg-lavender/15 border border-dashed border-lavenderDark/50 flex flex-col justify-between">
-                        <div class="text-[10px] font-bold text-lavenderDark">${label}</div>
-                        <div class="text-[10px] text-textLight my-1">${role}</div>
-                        <div class="text-xl font-bold text-lavenderDark">？・？</div>
-                        <div class="text-[10px] text-textLight bg-white/80 rounded-lg py-1 px-1 mt-1">時間不明</div>
-                    </div>
-                `;
+        function selectPillarDetail(idx) {
+            document.querySelectorAll('.pillar-tile').forEach((el, i) => el.classList.toggle('active', i === idx));
+            const item = currentDetailPillars[idx];
+            const box = document.getElementById('pillar-detail');
+            if (!item.pillar) {
+                box.innerHTML = `<strong>${item.label}（不明）</strong>：生まれた時間が未入力のため省略しています。`;
+                return;
             }
-            const info = DAY_MASTER_INFO[pillar.stem];
-            return `
-                <div class="rounded-2xl p-3 ${isMain ? 'bg-sakura/25 border-2 border-sakuraDark' : 'bg-cream border border-sakura/50'} flex flex-col justify-between">
-                    <div class="text-[10px] font-bold ${isMain ? 'text-sakuraDark' : 'text-textMain'}">${label}</div>
-                    <div class="text-[10px] text-textLight leading-tight my-1">${role}</div>
-                    <div class="text-lg font-bold text-textMain tracking-wider">${pillar.stem}・${pillar.branch}</div>
-                    <div class="text-[10px] text-textMain bg-white/90 rounded-lg py-1.5 px-1 mt-1.5 leading-snug border border-sakura/30">
-                        <div class="font-bold">${info.emoji} ${info.name}</div>
-                        <div class="text-textLight">${BRANCH_SHORT[pillar.branch]}</div>
-                    </div>
-                </div>
-            `;
+            const info = DAY_MASTER_INFO[item.pillar.stem];
+            box.innerHTML = `<div class="font-bold mb-1">${item.label}：${item.pillar.stem}${item.pillar.branch}（${info.emoji} ${info.name} × ${BRANCH_SHORT[item.pillar.branch]}）</div>
+                <div class="text-textLight mb-1">${item.role}</div>
+                <ul class="list-disc pl-4 space-y-0.5 text-[11px]">
+                    <li><strong>性格のクセ：</strong>${info.trait}</li>
+                    <li><strong>向いている動き：</strong>${info.workRole}</li>
+                    <li><strong>おすすめ休息：</strong>${info.rest}</li>
+                </ul>`;
         }
 
-        document.getElementById('fortune-form').addEventListener('submit', function(e) {
+        document.getElementById('fortune-form').addEventListener('submit', (e) => {
             e.preventDefault();
-
             const nickname = document.getElementById('nickname').value.trim();
             const year = parseInt(yearSelect.value, 10);
             const month = parseInt(monthSelect.value, 10);
@@ -634,7 +588,6 @@
             const dayInfo = DAY_MASTER_INFO[pillars.day.stem];
             const dayGogyo = STEM_GOGYO[pillars.day.stem];
 
-            // 1. 本質カード
             document.getElementById('res-name-label').textContent = nickname ? `${nickname}さんの鑑定結果` : 'あなたの鑑定結果';
             const iconEl = document.getElementById('res-element-icon');
             iconEl.textContent = dayInfo.emoji;
@@ -650,112 +603,82 @@
             document.getElementById('res-strength').textContent = dayInfo.strength;
             document.getElementById('res-caution').textContent = dayInfo.caution;
 
-            // 2. 命式表（時・日・月・年の順で表示）
-            const grid = document.getElementById('meishiki-grid');
-            grid.innerHTML = [
-                buildPillarCard('時柱', '隠れた才能・私服の顔', pillars.hour, false),
-                buildPillarCard('日柱 ★本質', 'いちばん大事な自分', pillars.day, true),
-                buildPillarCard('月柱', '性格のクセ・お仕事', pillars.month, false),
-                buildPillarCard('年柱', '第一印象・ルーツ', pillars.year, false)
-            ].join('');
-
+            currentDetailPillars = [
+                { label:'時柱', role:'隠れた才能・私服の顔', pillar:pillars.hour, main:false },
+                { label:'日柱 ★本質', role:'いちばん大事な自分', pillar:pillars.day, main:true },
+                { label:'月柱', role:'性格のクセ・お仕事', pillar:pillars.month, main:false },
+                { label:'年柱', role:'第一印象・ルーツ', pillar:pillars.year, main:false }
+            ];
+            document.getElementById('meishiki-grid').innerHTML = currentDetailPillars.map((item, idx) => {
+                if (!item.pillar) {
+                    return `<button type="button" onclick="selectPillarDetail(${idx})" class="pillar-tile rounded-2xl p-2.5 bg-lavender/15 border border-dashed border-lavenderDark/50 text-center">
+                        <div class="text-[10px] font-bold text-lavenderDark">${item.label}</div>
+                        <div class="text-lg font-bold text-lavenderDark my-1">？・？</div>
+                        <div class="text-[10px] text-textLight">時間不明</div>
+                    </button>`;
+                }
+                const info = DAY_MASTER_INFO[item.pillar.stem];
+                return `<button type="button" onclick="selectPillarDetail(${idx})" class="pillar-tile rounded-2xl p-2.5 ${item.main ? 'bg-sakura/25 border-2 border-sakuraDark' : 'bg-cream border border-sakura/50'} text-center">
+                    <div class="text-[10px] font-bold ${item.main ? 'text-sakuraDark' : 'text-textMain'}">${item.label}</div>
+                    <div class="text-base font-bold my-0.5">${item.pillar.stem}・${item.pillar.branch}</div>
+                    <div class="text-[10px] leading-tight">${info.emoji} ${info.name}</div>
+                    <div class="text-[9px] text-textLight">${BRANCH_SHORT[item.pillar.branch]}</div>
+                </button>`;
+            }).join('');
+            selectPillarDetail(1);
             document.getElementById('unknown-hour-note').classList.toggle('hidden', Boolean(pillars.hour));
 
-            // 3. 五行バランスバー
-            const barsContainer = document.getElementById('gogyo-bars');
-            barsContainer.innerHTML = '';
-            let minKey = '木';
-            let minCount = Infinity;
-
-            Object.keys(GOGYO_META).forEach(key => {
-                const meta = GOGYO_META[key];
-                const count = counts[key];
-                if (count < minCount) {
-                    minCount = count;
-                    minKey = key;
-                }
-                const pct = Math.round((count / total) * 100);
-                const row = document.createElement('div');
-                row.innerHTML = `
-                    <div class="flex items-center justify-between text-xs mb-1">
-                        <span class="font-bold text-textMain">${meta.icon} ${meta.label}</span>
-                        <span class="text-textLight font-medium">${count}個（${pct}%）</span>
+            const bars = document.getElementById('gogyo-bars');
+            bars.innerHTML = '';
+            let minKey = '木', minVal = Infinity;
+            Object.keys(GOGYO_META).forEach(k => {
+                const m = GOGYO_META[k], v = counts[k];
+                if (v < minVal) { minVal = v; minKey = k; }
+                const pct = Math.round((v / total) * 100);
+                bars.insertAdjacentHTML('beforeend', `
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="font-bold">${m.icon} ${m.label}</span>
+                            <span class="text-textLight">${v}個（${pct}%）</span>
+                        </div>
+                        <div class="w-full h-3 rounded-full bg-cream border border-sakura/40 overflow-hidden">
+                            <div class="bar-fill h-full rounded-full" style="width:0%;background:${m.color};" data-w="${pct}%"></div>
+                        </div>
                     </div>
-                    <div class="w-full h-3 rounded-full bg-cream border border-sakura/40 overflow-hidden">
-                        <div class="bar-fill h-full rounded-full" style="width: 0%; background-color: ${meta.color};" data-width="${pct}%"></div>
-                    </div>
-                `;
-                barsContainer.appendChild(row);
+                `);
             });
+            requestAnimationFrame(() => bars.querySelectorAll('.bar-fill').forEach(el => el.style.width = el.dataset.w));
 
-            requestAnimationFrame(() => {
-                barsContainer.querySelectorAll('.bar-fill').forEach(el => {
-                    el.style.width = el.dataset.width;
-                });
-            });
+            document.getElementById('gogyo-advice').textContent = `控えめな「${GOGYO_META[minKey].label}」を補うと◎。${GOGYO_META[minKey].advice}`;
+            document.getElementById('lucky-color-badge').textContent = `${GOGYO_META[dayGogyo].lucky} / ${GOGYO_META[minKey].lucky}`;
 
-            const lackingMeta = GOGYO_META[minKey];
-            document.getElementById('gogyo-advice').textContent =
-                `いま少し控えめなのは「${lackingMeta.label}」のエネルギー。${lackingMeta.advice}`;
-            document.getElementById('lucky-color-badge').textContent =
-                `${GOGYO_META[dayGogyo].lucky} / ${lackingMeta.lucky.split('・')[0]}`;
-
-            // 4. 暮らしと恋のヒント
             document.getElementById('res-love').textContent = dayInfo.love;
+            document.getElementById('res-love-detail').textContent = dayInfo.loveDetail;
             document.getElementById('res-work').textContent = dayInfo.work;
+            document.getElementById('res-work-detail').textContent = dayInfo.workDetail;
+            document.getElementById('res-home-tip').textContent = dayInfo.homeTip;
             document.getElementById('res-fortune').textContent = dayInfo.fortune;
+            document.getElementById('res-fortune-detail').textContent = dayInfo.fortuneDetail;
 
-            // シェア用テキスト生成
             const who = nickname ? `${nickname}さんは` : '私は';
-            lastShareText =
-                `🌸ゆるっと四柱推命🌸\n` +
-                `${who} ${dayInfo.emoji}「${dayInfo.name}（${pillars.day.stem}）」タイプでした！\n` +
-                `✨ ${dayInfo.catchcopy}\n\n` +
-                `みんなも占ってみてね👇\n${window.location.href}`;
+            lastShareText = `🌸ゆるっと四柱推命🌸\n${who} ${dayInfo.emoji}「${dayInfo.name}（${pillars.day.stem}）」タイプでした！\n✨ ${dayInfo.catchcopy}\n\n${location.href}`;
 
-            // 表示切り替え
             document.getElementById('input-section').classList.add('hidden');
-            const resultSection = document.getElementById('result-section');
-            resultSection.classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.getElementById('result-section').classList.remove('hidden');
+            scrollTo({ top: 0, behavior: 'smooth' });
         });
 
-        // LINEシェア
-        document.getElementById('btn-line-share').addEventListener('click', function() {
+        document.getElementById('btn-line-share').addEventListener('click', () => {
+            if (lastShareText) open('https://line.me/R/msg/text/?' + encodeURIComponent(lastShareText), '_blank', 'noopener,noreferrer');
+        });
+        document.getElementById('btn-copy').addEventListener('click', () => {
             if (!lastShareText) return;
-            const url = 'https://line.me/R/msg/text/?' + encodeURIComponent(lastShareText);
-            window.open(url, '_blank', 'noopener,noreferrer');
+            navigator.clipboard?.writeText(lastShareText).then(() => showToast('コピーしました！')).catch(() => showToast('コピーできませんでした'));
         });
-
-        // コピー
-        document.getElementById('btn-copy').addEventListener('click', function() {
-            if (!lastShareText) return;
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(lastShareText)
-                    .then(() => showToast('結果をコピーしました！'))
-                    .catch(() => fallbackCopy(lastShareText));
-            } else {
-                fallbackCopy(lastShareText);
-            }
-        });
-
-        function fallbackCopy(text) {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-            showToast('結果をコピーしました！');
-        }
-
-        // もう一度占う
-        document.getElementById('btn-retry').addEventListener('click', function() {
+        document.getElementById('btn-retry').addEventListener('click', () => {
             document.getElementById('result-section').classList.add('hidden');
             document.getElementById('input-section').classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            scrollTo({ top: 0, behavior: 'smooth' });
         });
     </script>
 </body>
