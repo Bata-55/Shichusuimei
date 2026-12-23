@@ -651,5 +651,89 @@
             scrollTo({ top: 0, behavior: 'smooth' });
         });
     </script>
+	<!-- 今日の過ごし方：既存の <script> より後、</body> の直前に貼り付ける -->
+	<script>
+	(() => {
+	    // 今日のバッジを光らせる
+	    document.head.insertAdjacentHTML('beforeend', `<style>
+	        .pace-on { outline: 2px solid #fff; box-shadow: 0 0 0 4px #F29FB5, 0 0 18px 6px rgba(242,159,181,.7); animation: pace-glow 2s ease-in-out infinite; }
+	        @keyframes pace-glow { 50% { box-shadow: 0 0 0 4px #F29FB5, 0 0 26px 10px rgba(242,159,181,.9); } }
+	        @media (prefers-reduced-motion: reduce) { .pace-on { animation: none; } }
+	    </style>`);
+	    // [通変星, 向いていること, 提案]
+	    const TSUHEN = [
+	        ['比肩', '自分で進める', '自分ひとりで完結する作業がはかどりそう。後回しにしていた担当分を、自分のペースで片づけてみて。'],
+	        ['劫財', '仲間と動く', 'チーム作業や相談ごとに向く日。人を巻き込んで進めつつ、出費や安請け合いには少し気をつけて。'],
+	        ['食神', '楽しんで作る', 'アイデア出しや料理、ものづくりがおすすめ。楽しみながらできることから始めると調子が出ます。'],
+	        ['傷官', '磨いて仕上げる', 'デザインや文章の推敲など、細部を磨く作業向き。指摘が鋭くなりやすいので、伝え方はやわらかめに。'],
+	        ['偏財', '人に会う・広げる', '連絡、打ち合わせ、情報収集が向いています。気になる人やお店に、気軽にアクセスしてみて。'],
+	        ['正財', 'コツコツ管理', '家計の確認、事務処理、予定の整理がおすすめ。地道な作業をひとつずつ終わらせるのに向く日です。'],
+	        ['偏官', '即断で片づける', '急ぎの対応や、気が重くて止まっていた用事に向く日。短く区切って一気に動くと進みます。'],
+	        ['正官', 'きちんと整える', '提出物、手続き、約束ごとの確認がおすすめ。ルールに沿って丁寧に進めると信頼につながります。'],
+	        ['偏印', '新しく試す', '調べもの、企画の練り直し、初めての方法を試すのに向く日。寄り道からヒントが見つかるかも。'],
+	        ['印綬', '学ぶ・教わる', '読書や勉強、資料の読み込みがおすすめ。詳しい人に質問すると理解が深まりそうです。']
+	    ];
+	    const PACE = {
+	        push:   { label:'🔥 攻め',   cls:'bg-sakura text-textMain',   text:'大事な用事を早めの時間に入れて、少し背伸びしてもOK。' },
+	        normal: { label:'🚶 通常',   cls:'bg-lavender text-textMain', text:'いつものペースで。予定は詰めすぎず、順番に進めましょう。' },
+	        rest:   { label:'🍵 整える', cls:'bg-mint text-textMain',     text:'片づけや見直し、早めの休息を優先する日にしましょう。' }
+	    };
+	    // 十二運（長生から順）とペース
+	    const JUNIUN = [
+	        ['長生','normal'], ['沐浴','normal'], ['冠帯','push'], ['建禄','push'], ['帝旺','push'], ['衰','normal'],
+	        ['病','rest'], ['死','rest'], ['墓','rest'], ['絶','rest'], ['胎','rest'], ['養','normal']
+	    ];
+	    // 日干（甲〜癸）ごとの「長生」にあたる十二支の番号
+	    const CHOSEI = [11, 6, 2, 9, 2, 9, 5, 0, 8, 3];
+
+	    function readDay(dayStem, date) {
+	        const diff = getJDN(date.getFullYear(), date.getMonth() + 1, date.getDate()) - getJDN(2000, 1, 7);
+	        const stem = ((diff % 10) + 10) % 10;
+	        const branch = ((diff % 12) + 12) % 12;
+	        // 五行の関係（0:同じ 1:自分が生む 2:自分が剋す 3:自分を剋す 4:自分を生む）と陰陽
+	        const relation = (Math.floor(stem / 2) - Math.floor(dayStem / 2) + 5) % 5;
+	        const star = TSUHEN[relation * 2 + (stem % 2 === dayStem % 2 ? 0 : 1)];
+	        // 陽干は順回り、陰干は逆回り
+	        const step = dayStem % 2 === 0 ? branch - CHOSEI[dayStem] : CHOSEI[dayStem] - branch;
+	        const [un, paceKey] = JUNIUN[(step + 12) % 12];
+	        return { stem, branch, star, un, pace: PACE[paceKey] };
+	    }
+
+	    const card = document.createElement('div');
+	    card.className = 'soft-card rounded-3xl p-5 sm:p-6 space-y-3';
+	    document.getElementById('result-section').firstElementChild.after(card);
+
+	    let dayStem = null;
+	    function render() {
+	        if (dayStem === null) return;
+	        const now = new Date();
+	        const r = readDay(dayStem, now);
+	        card.innerHTML = `
+	            <h3 class="text-base font-bold text-textMain">📅 今日の過ごし方</h3>
+	            <ul class="grid grid-cols-3 gap-2 py-1" aria-label="今日のペース配分">
+	                ${Object.values(PACE).map(p => {
+	                    const on = p === r.pace;
+	                    return `<li ${on ? 'aria-current="true"' : ''} class="rounded-full py-2 text-center text-sm font-bold ${p.cls} ${on ? 'pace-on' : 'opacity-40'}">${p.label}</li>`;
+	                }).join('')}
+	            </ul>
+	            <p class="text-[11px] text-textLight">${now.getMonth() + 1}月${now.getDate()}日（${STEMS[r.stem]}${BRANCHES[r.branch]}の日）・通変星：${r.star[0]}／十二運：${r.un}</p>
+	            <div class="bg-cream rounded-2xl p-4 border border-sakura/50">
+	                <div class="text-xs font-bold text-sakuraDark mb-1">向いていること：${r.star[1]}</div>
+	                <p class="text-xs leading-relaxed text-textMain">${r.star[2]}</p>
+	            </div>
+	            <p class="text-xs leading-relaxed text-textMain"><strong>ペース配分：</strong>${r.pace.text}</p>
+	            <p class="text-[10px] text-textLight">十二運の名前は昔からの呼び方で、良し悪しや体調を示すものではありません。</p>`;
+	    }
+
+	    // 既存の占い処理のあとに実行される
+	    document.getElementById('fortune-form').addEventListener('submit', () => {
+	        const diff = getJDN(+yearSelect.value, +monthSelect.value, +daySelect.value) - getJDN(2000, 1, 7);
+	        dayStem = ((diff % 10) + 10) % 10;
+	        render();
+	    });
+	    // 画面を開いたまま日付が変わった場合に更新
+	    document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+	})();
+	</script>
 </body>
 </html>
